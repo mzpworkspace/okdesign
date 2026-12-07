@@ -130,14 +130,17 @@ export function ArchitecturalMotif({
           <line x1="436" y1="0" x2="436" y2="320" />
         </g>
 
-        {/* Directed attack paths converging on choke points */}
+        {/* Unbounded directed attack-graph fan converging on self-healing cut plane */}
         <g fill="none" stroke={accentHex}>
+          <path d="M 222 160 C 254 132, 272 58, 336 52 L 452 38" strokeOpacity="0.18" strokeWidth="1" strokeDasharray="3 4" />
           <path d="M 222 160 C 266 160, 276 92, 336 92 L 436 74" strokeOpacity="0.34" strokeWidth="1.2" />
           <path d="M 222 160 C 266 160, 276 92, 336 92 L 436 132" strokeOpacity="0.4" strokeWidth="1.25" />
+          <path d="M 222 160 C 276 160, 300 160, 354 160 L 448 160" strokeOpacity="0.26" strokeWidth="1.1" />
           <path d="M 222 160 C 266 160, 276 228, 336 228 L 436 188" strokeOpacity="0.4" strokeWidth="1.25" />
           <path d="M 222 160 C 266 160, 276 228, 336 228 L 436 246" strokeOpacity="0.34" strokeWidth="1.2" />
+          <path d="M 222 160 C 254 188, 272 262, 336 268 L 452 282" strokeOpacity="0.18" strokeWidth="1" strokeDasharray="3 4" />
 
-          {/* Traveling optical trace up to choke-point cut */}
+          {/* Traveling optical trace up to choke-point healing plane */}
           <path
             d="M 222 160 C 266 160, 276 92, 336 92"
             strokeOpacity="0.86"
@@ -152,9 +155,23 @@ export function ArchitecturalMotif({
             strokeDasharray="24 216"
             className="arch-flow-forward"
           />
+
+          {/* Continuous self-healing loop around minimum-cut plane */}
+          <path
+            d="M 354 68 C 384 68, 384 252, 354 252 C 324 252, 324 68, 354 68 Z"
+            strokeOpacity="0.22"
+            strokeWidth="1.15"
+          />
+          <path
+            d="M 354 68 C 384 68, 384 252, 354 252 C 324 252, 324 68, 354 68 Z"
+            strokeOpacity="0.75"
+            strokeWidth="1.6"
+            strokeDasharray="28 360"
+            className="arch-flow-forward"
+          />
         </g>
 
-        {/* Calibrated minimum-cut regression lock plane */}
+        {/* Calibrated minimum-cut self-healing plane */}
         <line
           x1="354"
           y1="38"
@@ -178,6 +195,16 @@ export function ArchitecturalMotif({
           />
           <rect
             x="348"
+            y="152"
+            width="12"
+            height="16"
+            rx="2"
+            fill="#FFFFFF"
+            stroke={accentHex}
+            strokeWidth="1.4"
+          />
+          <rect
+            x="348"
             y="220"
             width="12"
             height="16"
@@ -188,7 +215,7 @@ export function ArchitecturalMotif({
           />
         </g>
 
-        {/* Entry, choke, and protected target nodes */}
+        {/* Entry, healing choke, and protected target nodes */}
         <circle cx="222" cy="160" r="4.5" fill={accentHex} fillOpacity="0.85" />
         <circle cx="336" cy="92" r="4" fill="#FFFFFF" stroke={accentHex} strokeWidth="1.6" />
         <circle cx="336" cy="228" r="4" fill="#FFFFFF" stroke={accentHex} strokeWidth="1.6" />

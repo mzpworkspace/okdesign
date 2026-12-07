@@ -73,5 +73,8 @@ test('all portfolio sections define complete editorial copy and zero confidentia
 
   assert.deepEqual(findConfidentialLeaks(allCopy), []);
   const joinedCopy = allCopy.join(' ');
-  assert.doesNotMatch(joinedCopy, /\b41\b|\b133\b|7 of 13|9\/10|Kubernetes Goat|\bpencore\b/i);
+  assert.doesNotMatch(
+    joinedCopy,
+    /\b41\b|\b133\b|7 of 13|9\/10|Kubernetes Goat|\bpencore\b|4 paths|4 unmitigated|2 fixes/i,
+  );
 });

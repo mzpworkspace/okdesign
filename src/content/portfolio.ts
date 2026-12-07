@@ -116,13 +116,13 @@ export const PROJECTS: readonly ProjectEntry[] = [
     accentHex: '#144EB8',
     accentTint: 'rgba(20, 78, 184, 0.14)',
     plateEyebrow: '03 · Infrastructure Defense',
-    plateHeadline: 'Map. Cut. Lock.',
-    plateSubline: 'Maps infrastructure as an attack graph, selects the fewest choke-point fixes, verifies before shipping, and locks regressions.',
-    platePoints: ['Minimum-cut choke-point fixes', 'Pre-ship fix verification', 'Admission-gated regression lock'],
+    plateHeadline: 'Map. Cut. Heal.',
+    plateSubline: 'Maps unbounded infrastructure attack paths as a live graph, self-heals at minimum-cut choke points, and locks regressions.',
+    platePoints: ['Unbounded attack-graph cut', 'Continuous verified self-healing', 'Admission-gated regression lock'],
     summary:
-      'Maps infrastructure as an attack graph to find real paths to secrets, cluster-admin, nodes, or databases — cutting every path with verified, regression-locked fixes.',
-    principleLine: 'Attack-graph minimum cut · Every finding leads with its solution',
-    lead: 'Securenetes maps a company’s infrastructure as an attack graph, traces the real paths an attacker would take from the internet to secrets, cluster-admin, the node, or the database, and selects the fewest fixes that cut every path.',
+      'Maps infrastructure as a live attack graph across unbounded paths to secrets, cluster-admin, nodes, or databases — continuously self-healing every path with verified, regression-locked fixes.',
+    principleLine: 'Unbounded attack-graph cut · Continuous verified self-healing',
+    lead: 'Securenetes maps a company’s infrastructure as a live attack graph across unbounded emerging paths from the internet to secrets, cluster-admin, host nodes, or databases — continuously self-healing every path at its minimum-cut choke points.',
     specs: [
       { label: 'Cluster & runtime', value: 'Kubernetes · OWASP K8s Top 10 & DB guards' },
       { label: 'Pipelines & packages', value: 'GitHub Actions · CI/CD · OSV (JS, PHP, Python)' },
@@ -131,12 +131,12 @@ export const PROJECTS: readonly ProjectEntry[] = [
     ],
     sections: [
       {
-        heading: 'Attack-graph minimum-cut fixes',
-        body: 'Instead of burying engineering teams under flat lists of isolated misconfigurations, Securenetes models clusters and pipelines as a directed attack graph. It identifies the minimum-cut choke points that sever every reachable path from the public internet to secrets, cluster-admin privileges, host nodes, or databases — so every finding leads directly with its solution.',
+        heading: 'Unbounded attack-graph minimum-cut healing',
+        body: 'Real infrastructure never stops at a fixed handful of static misconfigurations — new attack paths emerge continuously as manifests, roles, and workloads evolve. Securenetes models clusters and pipelines as a live directed attack graph, computing minimum-cut choke points that sever and self-heal every reachable path from the public internet to secrets, cluster-admin privileges, host nodes, or databases — so every finding leads directly with its solution.',
       },
       {
-        heading: 'Verified before shipping, locked against regression',
-        body: 'Auto-fixes are verified before they ever merge or deploy. Once a hole is closed, Securenetes engages a regression lock backed by a Kubernetes admission gate so the same exposure cannot quietly return in a future manifest or pull request.',
+        heading: 'Continuous self-healing & regression lock',
+        body: 'Auto-healing fixes are verified before they ever merge or deploy. Once a hole is healed, Securenetes engages a regression lock backed by a Kubernetes admission gate so drift or future pull requests cannot reopen the path.',
       },
       {
         heading: 'Cluster, pipeline, and dependency coverage',
@@ -233,10 +233,10 @@ export const ARCHITECTURE_MODES: readonly ArchitectureMode[] = [
   {
     id: 'attack-graph',
     label: 'Securenetes Attack-Graph Cut',
-    kicker: 'Minimum-cut defense',
-    heading: 'Cut every reachable attack path with the fewest verified fixes.',
-    body: 'Securenetes models infrastructure from internet entry to secrets, cluster-admin, nodes, and databases as one attack graph — computing minimum-cut choke points, verifying fixes before they ship, and locking closed holes with a Kubernetes admission gate.',
-    footnote: 'Attack-graph cut · GitHub PR Action · Admission gate · Regression lock',
+    kicker: 'Unbounded cut & healing',
+    heading: 'Continuously cut and heal unbounded attack paths with minimal verified fixes.',
+    body: 'Real clusters generate unbounded attack paths as manifests and workloads shift. Securenetes models infrastructure as a live attack graph — computing minimum-cut choke points, verifying self-healing fixes before they ship, and locking regressions at Kubernetes admission.',
+    footnote: '∞ attack-graph cut · Continuous self-healing · Admission gate · Regression lock',
   },
 ];
 

@@ -85,21 +85,21 @@ export function SystemMonographPage({
     project.id === 'hmos-model'
       ? 'Cross-layer topology'
       : project.id === 'securenetes'
-        ? 'Attack-graph minimum cut'
+        ? 'Unbounded attack-graph healing'
         : 'Protocol interception planes';
 
   const diagramHeading =
     project.id === 'hmos-model'
       ? 'Seven jointly learned layers exchanging intelligence in both directions.'
       : project.id === 'securenetes'
-        ? 'Fewest verified fixes to cut every path from internet to critical assets.'
+        ? 'Continuously cut and self-heal unbounded paths to critical assets.'
         : 'Structured interception planes from live wire to minimal redacted proof.';
 
   const diagramBody =
     project.id === 'hmos-model'
       ? 'Every layer shares formal constraints, counterexamples, and algorithmic hypotheses simultaneously—never a rigid one-way pipeline.'
       : project.id === 'securenetes'
-        ? 'Securenetes maps real paths to secrets, cluster-admin, host nodes, and databases, verifies minimum-cut fixes before shipping, and locks regressions with a Kubernetes admission gate.'
+        ? 'As workloads and manifests evolve, Securenetes maps every emerging path to secrets, cluster-admin, host nodes, and databases, self-heals at minimum-cut choke points before shipping, and locks regressions at Kubernetes admission.'
         : 'PenSuite captures live HTTP and session state as structured planes, replays targeted mutations across roles to expose authorization seams, and exports minimal redacted proof.';
 
   return (

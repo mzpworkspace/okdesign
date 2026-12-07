@@ -42,7 +42,7 @@ const STATIC_PAGES: readonly SearchEntry[] = [
     indexLabel: '02',
     accentHex: '#5B37D6',
     route: { page: 'architecture' },
-    keywords: 'architecture topology diagram invariants attack graph intercept planes seven layer',
+    keywords: 'architecture topology diagram invariants attack graph self-healing healing infinity intercept planes seven layer',
   },
   {
     id: 'page-principles',
@@ -114,7 +114,7 @@ export function filterSearchEntries(
 ): readonly SearchEntry[] {
   const query = rawQuery.trim().toLowerCase();
   if (!query) {
-    // Default curated view: 4 systems + 5 primary pages
+    // Default curated view: 3 systems + 5 primary pages
     return entries.filter((item) => item.category !== 'Chapter');
   }
 

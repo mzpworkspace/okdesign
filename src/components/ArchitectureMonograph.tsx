@@ -418,30 +418,30 @@ const ATTACK_TARGETS = [
   {
     id: 'secrets',
     y: 58,
-    chokeY: 96,
+    chokeY: 98,
     label: 'Secrets',
-    fix: 'Choke 01 · Least-privilege RBAC & secret mount lock',
+    fix: 'Minimum-cut heal · Least-privilege RBAC & secret mount lock',
   },
   {
     id: 'cluster-admin',
     y: 118,
-    chokeY: 96,
+    chokeY: 98,
     label: 'Cluster-Admin',
-    fix: 'Choke 01 · Token projection & ClusterRoleBinding cut',
+    fix: 'Minimum-cut heal · Token projection & ClusterRoleBinding cut',
   },
   {
     id: 'host-node',
     y: 178,
-    chokeY: 204,
+    chokeY: 202,
     label: 'Host Node',
-    fix: 'Choke 02 · Non-root securityContext & hostPath admission lock',
+    fix: 'Minimum-cut heal · Non-root securityContext & hostPath admission lock',
   },
   {
     id: 'database',
     y: 238,
-    chokeY: 204,
+    chokeY: 202,
     label: 'Database',
-    fix: 'Choke 02 · Egress NetworkPolicy & database exposure guard',
+    fix: 'Minimum-cut heal · Egress NetworkPolicy & database exposure guard',
   },
 ] as const;
 
@@ -457,30 +457,61 @@ export function AttackGraphCutDiagram() {
   return (
     <div className="flex w-full max-w-[430px] flex-col items-center">
       <svg
-        viewBox="0 0 380 286"
+        viewBox="0 0 380 290"
         role="img"
-        aria-label="Interactive architectural diagram of Securenetes mapping attack paths from the internet through minimum-cut choke points locked against regression"
+        aria-label="Interactive architectural diagram of Securenetes mapping unbounded attack paths from the internet through a continuous self-healing minimum-cut admission lock"
         className="h-auto w-full max-w-[390px]"
       >
         <line x1="20" y1="150" x2="360" y2="150" stroke="#E3E0D8" strokeWidth="1" />
 
-        {/* Attack paths from Internet entry to two choke points */}
+        {/* Unbounded ambient attack-graph harmonics representing infinite emerging paths */}
+        <g fill="none" stroke={activeStroke}>
+          <path
+            d="M 82 138 C 110 112, 128 62, 166 56"
+            strokeOpacity="0.16"
+            strokeWidth="1"
+            strokeDasharray="3 4"
+          />
+          <path
+            d="M 82 162 C 110 188, 128 238, 166 244"
+            strokeOpacity="0.16"
+            strokeWidth="1"
+            strokeDasharray="3 4"
+          />
+          <path
+            d="M 82 145 C 122 136, 134 114, 166 98"
+            strokeOpacity="0.22"
+            strokeWidth="1"
+          />
+          <path
+            d="M 82 155 C 122 164, 134 186, 166 202"
+            strokeOpacity="0.22"
+            strokeWidth="1"
+          />
+          <path
+            d="M 82 150 C 122 150, 136 150, 166 150"
+            strokeOpacity="0.24"
+            strokeWidth="1.05"
+          />
+        </g>
+
+        {/* Primary converging ingress flows into the minimum-cut healing plane */}
         <path
-          d="M 82 150 C 118 150, 126 96, 166 96"
+          d="M 82 150 C 118 150, 126 98, 166 98"
           fill="none"
           stroke={activeStroke}
-          strokeOpacity="0.38"
+          strokeOpacity="0.4"
           strokeWidth="1.35"
         />
         <path
-          d="M 82 150 C 118 150, 126 204, 166 204"
+          d="M 82 150 C 118 150, 126 202, 166 202"
           fill="none"
           stroke={activeStroke}
-          strokeOpacity="0.38"
+          strokeOpacity="0.4"
           strokeWidth="1.35"
         />
         <motion.path
-          d="M 82 150 C 118 150, 126 96, 166 96"
+          d="M 82 150 C 118 150, 126 98, 166 98"
           fill="none"
           stroke={activeStroke}
           strokeWidth="1.9"
@@ -489,7 +520,16 @@ export function AttackGraphCutDiagram() {
           transition={{ duration: 2.6, repeat: Infinity, ease: 'linear' }}
         />
         <motion.path
-          d="M 82 150 C 118 150, 126 204, 166 204"
+          d="M 82 150 C 118 150, 126 150, 166 150"
+          fill="none"
+          stroke={activeStroke}
+          strokeWidth="1.5"
+          strokeDasharray="12 88"
+          animate={{ strokeDashoffset: [100, 0] }}
+          transition={{ duration: 2.2, delay: 0.3, repeat: Infinity, ease: 'linear' }}
+        />
+        <motion.path
+          d="M 82 150 C 118 150, 126 202, 166 202"
           fill="none"
           stroke={activeStroke}
           strokeWidth="1.9"
@@ -498,9 +538,9 @@ export function AttackGraphCutDiagram() {
           transition={{ duration: 2.6, delay: 0.65, repeat: Infinity, ease: 'linear' }}
         />
 
-        {/* Downstream paths to the 4 crown-jewel targets */}
+        {/* Downstream graph edges toward representative critical asset classes */}
         {ATTACK_TARGETS.map((target, idx) => {
-          const d = `M 188 ${target.chokeY} C 216 ${target.chokeY}, 224 ${target.y}, 256 ${target.y}`;
+          const d = `M 190 ${target.chokeY} C 216 ${target.chokeY}, 224 ${target.y}, 256 ${target.y}`;
           const isSelected = target.id === selectedTarget;
           return (
             <g key={target.id}>
@@ -508,7 +548,7 @@ export function AttackGraphCutDiagram() {
                 d={d}
                 fill="none"
                 stroke={cutLocked ? (isSelected ? '#144EB8' : '#C5C0B6') : '#C84316'}
-                strokeOpacity={cutLocked ? (isSelected ? 0.58 : 0.78) : 0.52}
+                strokeOpacity={cutLocked ? (isSelected ? 0.58 : 0.72) : 0.52}
                 strokeWidth={cutLocked ? 1.15 : 1.45}
                 strokeDasharray={cutLocked ? '3 4' : undefined}
               />
@@ -522,7 +562,7 @@ export function AttackGraphCutDiagram() {
                   animate={{ strokeDashoffset: [110, 0] }}
                   transition={{
                     duration: 2.1,
-                    delay: idx * 0.25,
+                    delay: idx * 0.22,
                     repeat: Infinity,
                     ease: 'linear',
                   }}
@@ -532,19 +572,61 @@ export function AttackGraphCutDiagram() {
           );
         })}
 
-        {/* Vertical Minimum-Cut Regression Lock Plane */}
+        {/* Subtle continuation fan edges signaling unbounded asset graph beyond sample nodes */}
+        <path
+          d="M 190 98 C 216 98, 228 38, 256 36"
+          fill="none"
+          stroke={cutLocked ? '#C5C0B6' : '#C84316'}
+          strokeOpacity={cutLocked ? 0.45 : 0.34}
+          strokeWidth="1"
+          strokeDasharray="2 4"
+        />
+        <path
+          d="M 190 202 C 216 202, 228 262, 256 264"
+          fill="none"
+          stroke={cutLocked ? '#C5C0B6' : '#C84316'}
+          strokeOpacity={cutLocked ? 0.45 : 0.34}
+          strokeWidth="1"
+          strokeDasharray="2 4"
+        />
+
+        {/* Vertical Continuous Self-Healing Minimum-Cut Plane */}
         <line
-          x1="186"
+          x1="178"
           y1="30"
-          x2="186"
-          y2="266"
+          x2="178"
+          y2="270"
           stroke={cutLocked ? '#144EB8' : '#E3E0D8'}
           strokeWidth={cutLocked ? 1.65 : 1}
           strokeDasharray="5 4"
           className="transition-all duration-300"
         />
+
+        {/* Continuous Self-Healing Feedback Loop on the Cut Plane */}
+        {cutLocked && (
+          <g>
+            <path
+              d="M 178 68 C 204 68, 204 232, 178 232 C 152 232, 152 68, 178 68 Z"
+              fill="none"
+              stroke="#144EB8"
+              strokeOpacity="0.16"
+              strokeWidth="1.2"
+            />
+            <motion.path
+              d="M 178 68 C 204 68, 204 232, 178 232 C 152 232, 152 68, 178 68 Z"
+              fill="none"
+              stroke="#144EB8"
+              strokeOpacity="0.78"
+              strokeWidth="1.7"
+              strokeDasharray="28 310"
+              animate={{ strokeDashoffset: [338, 0] }}
+              transition={{ duration: 4.2, repeat: Infinity, ease: 'linear' }}
+            />
+          </g>
+        )}
+
         <text
-          x="186"
+          x="190"
           y="20"
           textAnchor="middle"
           fill={cutLocked ? '#144EB8' : '#C84316'}
@@ -552,15 +634,17 @@ export function AttackGraphCutDiagram() {
           fontFamily="'JetBrains Mono Variable', ui-monospace, monospace"
           letterSpacing="0.06em"
         >
-          {cutLocked ? 'Minimum-cut choke lock (active)' : '4 unmitigated attack paths'}
+          {cutLocked
+            ? '∞ paths → 0 · Self-healing cut active'
+            : '∞ unbounded paths · Drift unhealed'}
         </text>
 
-        {/* Internet Entry Node */}
+        {/* Internet / Cluster Ingress Entry Node */}
         <rect
           x="16"
-          y="126"
+          y="124"
           width="66"
-          height="48"
+          height="52"
           rx="4"
           fill="#FFFFFF"
           stroke="#0F1110"
@@ -568,7 +652,7 @@ export function AttackGraphCutDiagram() {
         />
         <text
           x="49"
-          y="154"
+          y="147"
           textAnchor="middle"
           fill="#0F1110"
           fontSize="9.5"
@@ -576,46 +660,71 @@ export function AttackGraphCutDiagram() {
         >
           Internet
         </text>
+        <text
+          x="49"
+          y="162"
+          textAnchor="middle"
+          fill={activeStroke}
+          fontSize="9.5"
+          fontWeight="600"
+          fontFamily="'JetBrains Mono Variable', ui-monospace, monospace"
+        >
+          ∞ paths
+        </text>
 
-        {/* Two Verified Choke-Point Nodes */}
-        {[96, 204].map((cy) => (
+        {/* Self-Healing Minimum-Cut Nodes */}
+        {[98, 150, 202].map((cy, idx) => (
           <g key={cy}>
             <rect
               x="166"
-              y={cy - 12}
+              y={cy - (idx === 1 ? 10 : 12)}
               width="24"
-              height="24"
+              height={idx === 1 ? 20 : 24}
               rx="3"
               fill={cutLocked ? '#FFFFFF' : '#FFF4F0'}
               stroke={cutLocked ? '#144EB8' : '#C84316'}
-              strokeWidth="1.5"
+              strokeWidth={idx === 1 ? 1.35 : 1.5}
             />
             {cutLocked ? (
-              <>
-                <line
-                  x1="173"
-                  y1={cy - 5}
-                  x2="183"
-                  y2={cy + 5}
-                  stroke="#144EB8"
-                  strokeWidth="1.5"
-                />
-                <line
-                  x1="183"
-                  y1={cy - 5}
-                  x2="173"
-                  y2={cy + 5}
-                  stroke="#144EB8"
-                  strokeWidth="1.5"
-                />
-              </>
+              idx === 1 ? (
+                <text
+                  x="178"
+                  y={cy + 3.5}
+                  textAnchor="middle"
+                  fill="#144EB8"
+                  fontSize="11"
+                  fontWeight="600"
+                  fontFamily="'JetBrains Mono Variable', ui-monospace, monospace"
+                >
+                  ∞
+                </text>
+              ) : (
+                <>
+                  <line
+                    x1="173"
+                    y1={cy - 5}
+                    x2="183"
+                    y2={cy + 5}
+                    stroke="#144EB8"
+                    strokeWidth="1.5"
+                  />
+                  <line
+                    x1="183"
+                    y1={cy - 5}
+                    x2="173"
+                    y2={cy + 5}
+                    stroke="#144EB8"
+                    strokeWidth="1.5"
+                  />
+                </>
+              )
             ) : (
-              <circle cx="178" cy={cy} r="3.2" fill="#C84316" />
+              <circle cx="178" cy={cy} r="3" fill="#C84316" />
             )}
           </g>
         ))}
 
-        {/* Interactive Target Nodes */}
+        {/* Interactive Representative Asset Class Nodes */}
         {ATTACK_TARGETS.map((target) => {
           const isSelected = target.id === selectedTarget;
           return (
@@ -655,9 +764,21 @@ export function AttackGraphCutDiagram() {
             </g>
           );
         })}
+
+        <text
+          x="309"
+          y="278"
+          textAnchor="middle"
+          fill="#5F6360"
+          fontSize="8"
+          fontFamily="'JetBrains Mono Variable', ui-monospace, monospace"
+          letterSpacing="0.02em"
+        >
+          + all cluster workloads
+        </text>
       </svg>
 
-      {/* Interactive Cut / Uncut Simulation Control & Choke Readout */}
+      {/* Interactive Self-Healing Cut / Unhealed Simulation Control */}
       <div className="mt-2 w-full border-t border-line bg-surface/90 pt-3">
         <div className="grid grid-cols-2 gap-1.5">
           <button
@@ -671,7 +792,7 @@ export function AttackGraphCutDiagram() {
             }`}
           >
             <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>Cut &amp; lock (2 fixes)</span>
+            <span>Self-heal &amp; lock (∞ → 0)</span>
           </button>
           <button
             type="button"
@@ -684,7 +805,7 @@ export function AttackGraphCutDiagram() {
             }`}
           >
             <ShieldOff className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>Before fix (4 paths)</span>
+            <span>Unhealed graph (∞)</span>
           </button>
         </div>
 
@@ -693,13 +814,13 @@ export function AttackGraphCutDiagram() {
             {activeTarget.label}
           </span>
           <span className="text-ink-muted">
-            {cutLocked ? '0 paths reachable' : 'Exposed from Internet'}
+            {cutLocked ? '0 reachable · Auto-healed' : '∞ paths open from ingress'}
           </span>
         </div>
         <p className="mt-1 px-1 text-[12.5px] leading-[1.5] text-ink-secondary">
           {cutLocked
-            ? `${activeTarget.fix} — verified before shipping and locked by admission gate.`
-            : `Reachable from public ingress via chained misconfigurations until minimum-cut fixes are applied.`}
+            ? `${activeTarget.fix} — continuously self-healed, verified before shipping, and locked at admission.`
+            : 'Unbounded attack paths continuously form as manifests and workloads drift until minimum-cut self-healing is engaged.'}
         </p>
       </div>
     </div>
