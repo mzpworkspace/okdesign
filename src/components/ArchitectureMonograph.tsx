@@ -71,8 +71,8 @@ export function SevenLayerDiagram() {
         className="h-auto w-full max-w-[360px]"
       >
         {/* Subtle cross axes */}
-        <line x1="180" y1="14" x2="180" y2="296" stroke="#DCDFDA" strokeWidth="1" />
-        <line x1="34" y1="155" x2="326" y2="155" stroke="#DCDFDA" strokeWidth="1" />
+        <line x1="180" y1="14" x2="180" y2="296" stroke="#DFDAD0" strokeWidth="1" />
+        <line x1="34" y1="155" x2="326" y2="155" stroke="#DFDAD0" strokeWidth="1" />
 
         {/* Bidirectional cross-layer chords */}
         {SEVEN_LAYERS.map((layer, idx) => {
@@ -87,8 +87,8 @@ export function SevenLayerDiagram() {
               y1="155"
               x2={x}
               y2={y}
-              stroke="#5B4382"
-              strokeOpacity={isFocused ? 0.85 : 0.22}
+              stroke="#4E347A"
+              strokeOpacity={isFocused ? 0.88 : 0.22}
               strokeWidth={isFocused ? 1.6 : 1}
               strokeDasharray={isFocused ? undefined : '3 4'}
               initial={{ pathLength: 0, opacity: 0 }}
@@ -108,8 +108,8 @@ export function SevenLayerDiagram() {
               cy="155"
               r={layer.radius}
               fill="none"
-              stroke={isFocused ? '#5B4382' : idx === 6 || idx === 0 ? '#5B4382' : '#BFC4BC'}
-              strokeOpacity={isFocused ? 0.95 : idx === 6 ? 0.45 : 0.55}
+              stroke={isFocused ? '#4E347A' : idx === 6 || idx === 0 ? '#4E347A' : '#C4BDB0'}
+              strokeOpacity={isFocused ? 0.95 : idx === 6 ? 0.48 : 0.58}
               strokeWidth={isFocused ? 1.85 : 1}
               className="transition-all duration-300"
             />
@@ -122,7 +122,7 @@ export function SevenLayerDiagram() {
           cy="155"
           r={focused.radius}
           fill="none"
-          stroke="#5B4382"
+          stroke="#4E347A"
           strokeWidth="2.1"
           strokeDasharray="24 260"
           animate={{ rotate: 360 }}
@@ -134,7 +134,7 @@ export function SevenLayerDiagram() {
           cy="155"
           r="118"
           fill="none"
-          stroke="#A85524"
+          stroke="#9C4A1A"
           strokeWidth="1.25"
           strokeDasharray="18 360"
           animate={{ rotate: -360 }}
@@ -160,8 +160,8 @@ export function SevenLayerDiagram() {
                 cx={x}
                 cy={y}
                 r={isFocused ? 5.2 : 3.4}
-                fill={isFocused ? '#5B4382' : '#FFFFFF'}
-                stroke="#5B4382"
+                fill={isFocused ? '#4E347A' : '#FFFEFB'}
+                stroke="#4E347A"
                 strokeWidth="1.5"
                 className="transition-all duration-200"
               />
@@ -170,14 +170,14 @@ export function SevenLayerDiagram() {
         })}
 
         {/* Central unified nucleus */}
-        <circle cx="180" cy="155" r="5.5" fill="#5B4382" />
+        <circle cx="180" cy="155" r="5.5" fill="#4E347A" />
         <circle
           cx="180"
           cy="155"
           r="13"
           fill="none"
-          stroke="#5B4382"
-          strokeOpacity="0.32"
+          stroke="#4E347A"
+          strokeOpacity="0.34"
           strokeWidth="1"
         />
       </svg>
@@ -232,19 +232,19 @@ const EXCHANGE_META: Record<
     label: 'Closed bidirectional loop',
     detail:
       'PenSuite and Pencore exchange live state and surgical hypotheses continuously while keeping observation, sink, and impact separate.',
-    color: '#111312',
+    color: '#141311',
   },
   trace: {
     label: 'PenSuite → Pencore · Live trace & state',
     detail:
       'Exact HTTP/TLS sessions, multi-role state diffs, and observed boundaries stream directly into Pencore.',
-    color: '#1F6B57',
+    color: '#146350',
   },
   hypothesis: {
     label: 'Pencore → PenSuite · Targeted hypothesis',
     detail:
       'Pencore returns minimal, bounded verification checks so PenSuite proves real reachability without noisy fuzzing.',
-    color: '#A85524',
+    color: '#9C4A1A',
   },
 };
 
@@ -262,7 +262,7 @@ export function SecurityExchangeDiagram() {
         aria-label="Interactive architectural diagram of bidirectional intelligence exchange between PenSuite and Pencore"
         className="h-auto w-full max-w-[360px]"
       >
-        <line x1="28" y1="142" x2="332" y2="142" stroke="#DCDFDA" strokeWidth="1" />
+        <line x1="28" y1="142" x2="332" y2="142" stroke="#DFDAD0" strokeWidth="1" />
 
         {/* Left architectural plane: PenSuite */}
         <g
@@ -276,19 +276,19 @@ export function SecurityExchangeDiagram() {
             width="96"
             height="104"
             rx="4"
-            fill="#FFFFFF"
-            stroke="#1F6B57"
+            fill="#FFFEFB"
+            stroke="#146350"
             strokeWidth={traceActive ? 1.6 : 1}
             strokeOpacity={traceActive ? 1 : 0.4}
           />
-          <line x1="45" y1="120" x2="111" y2="120" stroke="#1F6B57" strokeOpacity="0.35" strokeWidth="1" />
-          <line x1="45" y1="136" x2="103" y2="136" stroke="#1F6B57" strokeOpacity="0.25" strokeWidth="1" />
-          <line x1="45" y1="152" x2="111" y2="152" stroke="#1F6B57" strokeOpacity="0.35" strokeWidth="1" />
+          <line x1="45" y1="120" x2="111" y2="120" stroke="#146350" strokeOpacity="0.35" strokeWidth="1" />
+          <line x1="45" y1="136" x2="103" y2="136" stroke="#146350" strokeOpacity="0.25" strokeWidth="1" />
+          <line x1="45" y1="152" x2="111" y2="152" stroke="#146350" strokeOpacity="0.35" strokeWidth="1" />
           <text
             x="78"
             y="176"
             textAnchor="middle"
-            fill="#1F6B57"
+            fill="#146350"
             fontSize="10"
             fontFamily="JetBrains Mono, monospace"
             letterSpacing="0.06em"
@@ -311,18 +311,18 @@ export function SecurityExchangeDiagram() {
             width="96"
             height="104"
             rx="4"
-            fill="#FFFFFF"
-            stroke="#A85524"
+            fill="#FFFEFB"
+            stroke="#9C4A1A"
             strokeWidth={hypActive ? 1.6 : 1}
             strokeOpacity={hypActive ? 1 : 0.4}
           />
-          <circle cx="282" cy="132" r="20" fill="none" stroke="#A85524" strokeOpacity="0.45" strokeWidth="1.2" />
-          <circle cx="282" cy="132" r="10" fill="none" stroke="#A85524" strokeWidth="1.2" />
+          <circle cx="282" cy="132" r="20" fill="none" stroke="#9C4A1A" strokeOpacity="0.45" strokeWidth="1.2" />
+          <circle cx="282" cy="132" r="10" fill="none" stroke="#9C4A1A" strokeWidth="1.2" />
           <text
             x="282"
             y="176"
             textAnchor="middle"
-            fill="#A85524"
+            fill="#9C4A1A"
             fontSize="10"
             fontFamily="JetBrains Mono, monospace"
             letterSpacing="0.06em"
@@ -335,14 +335,14 @@ export function SecurityExchangeDiagram() {
         <path
           d="M 126 116 C 158 70, 202 70, 232 114"
           fill="none"
-          stroke="#1F6B57"
+          stroke="#146350"
           strokeOpacity={traceActive ? 0.48 : 0.16}
           strokeWidth={traceActive ? 1.4 : 1}
         />
         <path
           d="M 225 110 L 233 115 L 231 106"
           fill="none"
-          stroke="#1F6B57"
+          stroke="#146350"
           strokeOpacity={traceActive ? 1 : 0.25}
           strokeWidth="1.4"
           strokeLinecap="round"
@@ -352,7 +352,7 @@ export function SecurityExchangeDiagram() {
           <motion.path
             d="M 126 116 C 158 70, 202 70, 232 114"
             fill="none"
-            stroke="#1F6B57"
+            stroke="#146350"
             strokeWidth="2.1"
             strokeDasharray="18 140"
             animate={{ strokeDashoffset: [158, 0] }}
@@ -364,14 +364,14 @@ export function SecurityExchangeDiagram() {
         <path
           d="M 234 168 C 202 214, 158 214, 128 170"
           fill="none"
-          stroke="#A85524"
+          stroke="#9C4A1A"
           strokeOpacity={hypActive ? 0.48 : 0.16}
           strokeWidth={hypActive ? 1.4 : 1}
         />
         <path
           d="M 135 174 L 127 169 L 129 178"
           fill="none"
-          stroke="#A85524"
+          stroke="#9C4A1A"
           strokeOpacity={hypActive ? 1 : 0.25}
           strokeWidth="1.4"
           strokeLinecap="round"
@@ -381,7 +381,7 @@ export function SecurityExchangeDiagram() {
           <motion.path
             d="M 234 168 C 202 214, 158 214, 128 170"
             fill="none"
-            stroke="#A85524"
+            stroke="#9C4A1A"
             strokeWidth="2.1"
             strokeDasharray="18 140"
             animate={{ strokeDashoffset: [158, 0] }}
@@ -390,12 +390,12 @@ export function SecurityExchangeDiagram() {
         )}
 
         {/* Center verification node */}
-        <circle cx="180" cy="142" r="5" fill="#111312" />
+        <circle cx="180" cy="142" r="5" fill="#141311" />
         <text
           x="180"
           y="60"
           textAnchor="middle"
-          fill="#1F6B57"
+          fill="#146350"
           fillOpacity={traceActive ? 1 : 0.45}
           fontSize="9.5"
           fontFamily="JetBrains Mono, monospace"
@@ -407,7 +407,7 @@ export function SecurityExchangeDiagram() {
           x="180"
           y="228"
           textAnchor="middle"
-          fill="#A85524"
+          fill="#9C4A1A"
           fillOpacity={hypActive ? 1 : 0.45}
           fontSize="9.5"
           fontFamily="JetBrains Mono, monospace"
@@ -497,7 +497,7 @@ export function AttackGraphCutDiagram() {
   const activeTarget =
     ATTACK_TARGETS.find((t) => t.id === selectedTarget) ?? ATTACK_TARGETS[0];
 
-  const activeStroke = cutLocked ? '#1E4E79' : '#A85524';
+  const activeStroke = cutLocked ? '#174470' : '#9C4A1A';
 
   return (
     <div className="flex w-full max-w-[430px] flex-col items-center">
@@ -507,7 +507,7 @@ export function AttackGraphCutDiagram() {
         aria-label="Interactive architectural diagram of Securenetes mapping attack paths from the internet through minimum-cut choke points locked against regression"
         className="h-auto w-full max-w-[390px]"
       >
-        <line x1="20" y1="150" x2="360" y2="150" stroke="#DCDFDA" strokeWidth="1" />
+        <line x1="20" y1="150" x2="360" y2="150" stroke="#DFDAD0" strokeWidth="1" />
 
         {/* Attack paths from Internet entry to two choke points */}
         <path
@@ -552,8 +552,8 @@ export function AttackGraphCutDiagram() {
               <path
                 d={d}
                 fill="none"
-                stroke={cutLocked ? (isSelected ? '#1E4E79' : '#BFC4BC') : '#A85524'}
-                strokeOpacity={cutLocked ? (isSelected ? 0.55 : 0.75) : 0.5}
+                stroke={cutLocked ? (isSelected ? '#174470' : '#C4BDB0') : '#9C4A1A'}
+                strokeOpacity={cutLocked ? (isSelected ? 0.58 : 0.78) : 0.52}
                 strokeWidth={cutLocked ? 1.15 : 1.45}
                 strokeDasharray={cutLocked ? '3 4' : undefined}
               />
@@ -561,7 +561,7 @@ export function AttackGraphCutDiagram() {
                 <motion.path
                   d={d}
                   fill="none"
-                  stroke="#A85524"
+                  stroke="#9C4A1A"
                   strokeWidth="2"
                   strokeDasharray="14 96"
                   animate={{ strokeDashoffset: [110, 0] }}
@@ -583,7 +583,7 @@ export function AttackGraphCutDiagram() {
           y1="30"
           x2="186"
           y2="266"
-          stroke={cutLocked ? '#1E4E79' : '#DCDFDA'}
+          stroke={cutLocked ? '#174470' : '#DFDAD0'}
           strokeWidth={cutLocked ? 1.65 : 1}
           strokeDasharray="5 4"
           className="transition-all duration-300"
@@ -592,7 +592,7 @@ export function AttackGraphCutDiagram() {
           x="186"
           y="20"
           textAnchor="middle"
-          fill={cutLocked ? '#1E4E79' : '#A85524'}
+          fill={cutLocked ? '#174470' : '#9C4A1A'}
           fontSize="9.5"
           fontFamily="JetBrains Mono, monospace"
           letterSpacing="0.06em"
@@ -607,15 +607,15 @@ export function AttackGraphCutDiagram() {
           width="66"
           height="48"
           rx="4"
-          fill="#FFFFFF"
-          stroke="#111312"
+          fill="#FFFEFB"
+          stroke="#141311"
           strokeWidth="1.25"
         />
         <text
           x="49"
           y="154"
           textAnchor="middle"
-          fill="#111312"
+          fill="#141311"
           fontSize="9.5"
           fontFamily="JetBrains Mono, monospace"
         >
@@ -631,8 +631,8 @@ export function AttackGraphCutDiagram() {
               width="24"
               height="24"
               rx="3"
-              fill={cutLocked ? '#FFFFFF' : '#FFF7F2'}
-              stroke={cutLocked ? '#1E4E79' : '#A85524'}
+              fill={cutLocked ? '#FFFEFB' : '#FFF7F2'}
+              stroke={cutLocked ? '#174470' : '#9C4A1A'}
               strokeWidth="1.5"
             />
             {cutLocked ? (
@@ -642,7 +642,7 @@ export function AttackGraphCutDiagram() {
                   y1={cy - 5}
                   x2="183"
                   y2={cy + 5}
-                  stroke="#1E4E79"
+                  stroke="#174470"
                   strokeWidth="1.5"
                 />
                 <line
@@ -650,12 +650,12 @@ export function AttackGraphCutDiagram() {
                   y1={cy - 5}
                   x2="173"
                   y2={cy + 5}
-                  stroke="#1E4E79"
+                  stroke="#174470"
                   strokeWidth="1.5"
                 />
               </>
             ) : (
-              <circle cx="178" cy={cy} r="3.2" fill="#A85524" />
+              <circle cx="178" cy={cy} r="3.2" fill="#9C4A1A" />
             )}
           </g>
         ))}
@@ -679,11 +679,11 @@ export function AttackGraphCutDiagram() {
                 fill={
                   isSelected
                     ? cutLocked
-                      ? '#F2F6FA'
-                      : '#FFF4EE'
-                    : '#FFFFFF'
+                      ? '#EEF4FA'
+                      : '#FFF3EB'
+                    : '#FFFEFB'
                 }
-                stroke={cutLocked ? '#1E4E79' : '#A85524'}
+                stroke={cutLocked ? '#174470' : '#9C4A1A'}
                 strokeOpacity={isSelected ? 1 : 0.55}
                 strokeWidth={isSelected ? 1.65 : 1.15}
               />
@@ -691,7 +691,7 @@ export function AttackGraphCutDiagram() {
                 x="309"
                 y={target.y + 4}
                 textAnchor="middle"
-                fill="#111312"
+                fill="#141311"
                 fontSize="9.5"
                 fontFamily="JetBrains Mono, monospace"
               >

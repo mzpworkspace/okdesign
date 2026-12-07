@@ -197,13 +197,21 @@ export function HeroAtlas({
                       onClick={() => onSelectIndex(idx)}
                       aria-pressed={isSelected}
                       style={isSelected ? { color: project.accentHex } : undefined}
-                      className={`inline-flex min-h-[44px] cursor-pointer items-center whitespace-nowrap px-1 transition-colors duration-200 ${
+                      className={`relative inline-flex min-h-[44px] cursor-pointer items-center whitespace-nowrap px-1 transition-colors duration-200 ${
                         isSelected
                           ? 'font-medium'
                           : 'text-ink-muted hover:text-ink'
                       }`}
                     >
-                      {project.name}
+                      <span>{project.name}</span>
+                      {isSelected && (
+                        <motion.span
+                          layoutId="hero-colophon-rule"
+                          transition={{ type: 'spring', stiffness: 360, damping: 32 }}
+                          style={{ backgroundColor: project.accentHex }}
+                          className="absolute right-1 bottom-2 left-1 h-[1.5px]"
+                        />
+                      )}
                     </button>
                     {idx < PROJECTS.length - 1 && (
                       <span aria-hidden="true" className="text-line-strong">
@@ -217,13 +225,21 @@ export function HeroAtlas({
           </div>
         </div>
 
-        {/* Right Interactive Architectural Monograph Plate (Layered 3D Parallax + Living Drafting Geometry) */}
+        {/* Right Interactive Architectural Monograph Plate (Layered 3D Parallax + Ambient Mineral Chamber) */}
         <div
           ref={stageRef}
           onPointerMove={handlePointerMove}
           onPointerLeave={handlePointerLeave}
           className="relative isolate flex min-h-[430px] flex-col justify-between overflow-hidden py-7 sm:min-h-[500px] xl:min-h-[560px] xl:py-9 xl:pl-12"
         >
+          {/* Ambient Mineral Gallery Chamber Wash synced to active system */}
+          <div
+            aria-hidden="true"
+            style={{
+              background: `radial-gradient(85% 70% at 72% 48%, ${activeProject.accentTint}, transparent 72%)`,
+            }}
+            className="pointer-events-none absolute -inset-x-6 inset-y-0 -z-10 transition-[background] duration-500"
+          />
           {/* Top Plate Metadata Bar */}
           <div className="flex items-center justify-between gap-2">
             <div className="inline-flex items-center gap-2 font-mono text-[12px] tracking-[0.09em] text-ink-muted">
@@ -297,7 +313,7 @@ export function HeroAtlas({
               whileHover={{ y: -3 }}
               whileTap={{ scale: 0.992 }}
               transition={{ duration: 0.25, ease: ARCHITECTURAL_EASE }}
-              className="group relative flex min-h-[345px] w-full cursor-pointer flex-col justify-between overflow-hidden rounded-[6px] border border-line bg-surface p-6 text-left shadow-[0_14px_40px_rgba(17,19,18,0.045)] transition-[border-color,box-shadow] duration-300 hover:border-line-strong hover:shadow-[0_22px_54px_rgba(17,19,18,0.08)] sm:min-h-[385px] sm:p-9 lg:min-h-[415px] lg:p-10"
+              className="folio-plate-shadow group relative flex min-h-[345px] w-full cursor-pointer flex-col justify-between overflow-hidden rounded-[7px] border border-line-strong/75 bg-surface p-6 text-left ring-1 ring-inset ring-ink/[0.03] transition-[border-color,box-shadow] duration-300 hover:border-line-strong sm:min-h-[385px] sm:p-9 lg:min-h-[415px] lg:p-10"
             >
               {/* Animated Top Mineral Accent Rule */}
               <motion.span
@@ -307,7 +323,7 @@ export function HeroAtlas({
                 animate={{ scaleX: 1 }}
                 transition={{ duration: 0.65, ease: ARCHITECTURAL_EASE }}
                 style={{ backgroundColor: activeProject.accentHex }}
-                className="pointer-events-none absolute top-0 right-0 left-0 z-20 h-[2px] origin-left opacity-80"
+                className="pointer-events-none absolute top-0 right-0 left-0 z-20 h-[2.5px] origin-left opacity-90"
               />
 
               {/* Purpose-built parallax architectural backdrop */}
@@ -326,10 +342,10 @@ export function HeroAtlas({
                 />
               </motion.div>
 
-              {/* Soft directional scrim ensuring foreground typography never fights blueprint lines */}
+              {/* Soft directional porcelain scrim keeping foreground typography luminous & crisp */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-surface/94 via-surface/65 to-transparent"
+                className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-surface/96 via-surface/72 to-transparent"
               />
 
               {/* Pointer-reactive mineral pigment optical sheen */}
@@ -339,11 +355,16 @@ export function HeroAtlas({
                 className="pointer-events-none absolute inset-0 z-[2] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
               />
 
-              {/* Corner Architectural L-Tick */}
+              {/* Diagonal Architectural Calibration L-Ticks (top-left & bottom-right) */}
               <span
                 aria-hidden="true"
                 style={{ borderColor: activeProject.accentHex }}
-                className="pointer-events-none absolute top-3 left-3 z-20 h-3 w-3 border-t-[1.5px] border-l-[1.5px] opacity-75 transition-all duration-300 group-hover:h-4 group-hover:w-4 group-hover:opacity-100 sm:top-4 sm:left-4 sm:h-3.5 sm:w-3.5"
+                className="pointer-events-none absolute top-3.5 left-3.5 z-20 h-3 w-3 border-t-[1.5px] border-l-[1.5px] opacity-80 transition-all duration-300 group-hover:h-4 group-hover:w-4 group-hover:opacity-100 sm:top-4 sm:left-4 sm:h-3.5 sm:w-3.5"
+              />
+              <span
+                aria-hidden="true"
+                style={{ borderColor: activeProject.accentHex }}
+                className="pointer-events-none absolute right-3.5 bottom-3.5 z-20 h-3 w-3 border-r-[1.5px] border-b-[1.5px] opacity-45 transition-all duration-300 group-hover:h-4 group-hover:w-4 group-hover:opacity-90 sm:right-4 sm:bottom-4 sm:h-3.5 sm:w-3.5"
               />
 
               {/* Typographic Foreground */}

@@ -22,7 +22,7 @@ export function VisionPage({ onNavigate }: VisionPageProps) {
   return (
     <div className="bg-canvas">
       {/* Studio Manifesto Spread */}
-      <section className="border-b border-line bg-mist py-14 sm:py-20">
+      <section className="travertine-wash border-b border-line bg-mist py-14 sm:py-20">
         <div className="mx-auto grid w-full max-w-[1320px] grid-cols-1 gap-10 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 xl:px-12">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -35,8 +35,11 @@ export function VisionPage({ onNavigate }: VisionPageProps) {
                 <span aria-hidden="true" className="inline-block h-px w-6 bg-bronze" />
                 <span>{STUDIO_META.visionKicker}</span>
               </div>
-              <h1 className="display-heading max-w-[520px] text-balance text-[clamp(38px,4.2vw,60px)] leading-[1.06] font-medium tracking-[-0.032em] text-ink">
-                {STUDIO_META.visionHeading}
+              <h1 className="display-heading max-w-[520px] text-balance text-[clamp(38px,4.2vw,62px)] leading-[1.05] font-medium tracking-[-0.032em] text-ink">
+                Own weights,{' '}
+                <em className="font-serif font-normal italic text-bronze">
+                  proven in the work.
+                </em>
               </h1>
             </div>
 
@@ -49,13 +52,22 @@ export function VisionPage({ onNavigate }: VisionPageProps) {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.08, ease: ARCHITECTURAL_EASE }}
-            className="max-w-[64ch] space-y-6 text-[17px] leading-[1.76] text-ink-secondary"
+            className="max-w-[64ch] space-y-6 text-[17px] leading-[1.78] text-ink-secondary"
           >
             {STUDIO_META.visionParagraphs.map((paragraph, idx) => (
-              <p key={idx}>{paragraph}</p>
+              <p
+                key={idx}
+                className={
+                  idx === 0
+                    ? 'first-letter:float-left first-letter:mt-1 first-letter:mr-3 first-letter:font-serif first-letter:text-[54px] first-letter:leading-[0.82] first-letter:font-medium first-letter:text-ink'
+                    : undefined
+                }
+              >
+                {paragraph}
+              </p>
             ))}
 
-            <blockquote className="border-y border-line-strong/60 py-6 font-serif text-[26px] leading-[1.35] italic text-ink">
+            <blockquote className="border-y border-line-strong/70 py-6 font-serif text-[27px] leading-[1.35] italic text-ink">
               Evidence remains legible, computation stays jointly learned across layers, and execution sits close to the silicon it runs on.
             </blockquote>
           </motion.div>

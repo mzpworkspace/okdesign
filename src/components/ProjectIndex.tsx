@@ -70,17 +70,22 @@ export function ProjectIndex({
               }}
               whileHover={{ y: -5 }}
               whileTap={{ scale: 0.99 }}
-              className="group relative flex cursor-pointer flex-col overflow-hidden rounded-[6px] border border-line bg-surface text-left shadow-[0_6px_22px_rgba(17,19,18,0.025)] transition-[border-color,box-shadow] duration-300 hover:border-line-strong hover:shadow-[0_20px_46px_rgba(17,19,18,0.08)]"
+              className="folio-plate-shadow group relative flex cursor-pointer flex-col overflow-hidden rounded-[7px] border border-line bg-surface text-left ring-1 ring-inset ring-ink/[0.025] transition-[border-color,box-shadow] duration-300 hover:border-line-strong"
             >
-              {/* Hover-activated top architectural mineral rule */}
+              {/* Permanent hairline mineral signature rule that intensifies on hover */}
               <span
                 aria-hidden="true"
                 style={{ backgroundColor: project.accentHex }}
-                className="pointer-events-none absolute top-0 right-0 left-0 z-20 h-[2px] origin-left scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
+                className="pointer-events-none absolute top-0 right-0 left-0 z-20 h-[2px] opacity-40 transition-opacity duration-300 group-hover:opacity-100"
               />
 
               {/* Typographic Architectural Poster Header */}
-              <div className="relative isolate flex min-h-[212px] w-full flex-col justify-between overflow-hidden border-b border-line bg-plinth p-6 sm:min-h-[228px] sm:p-7">
+              <div
+                style={{
+                  backgroundImage: `radial-gradient(88% 82% at 88% 24%, ${project.accentTint}, transparent 72%)`,
+                }}
+                className="relative isolate flex min-h-[214px] w-full flex-col justify-between overflow-hidden border-b border-line bg-plinth p-6 sm:min-h-[232px] sm:p-7"
+              >
                 <ArchitecturalMotif
                   motifId={project.motifId}
                   accentHex={project.accentHex}
@@ -90,14 +95,19 @@ export function ProjectIndex({
                 {/* Soft directional scrim keeping poster headline razor-sharp over living geometry */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-plinth/92 via-plinth/62 to-transparent"
+                  className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-plinth/95 via-plinth/68 to-transparent"
                 />
 
-                {/* Top-left architectural L-tick */}
+                {/* Diagonal architectural registration L-ticks */}
                 <span
                   aria-hidden="true"
                   style={{ borderColor: project.accentHex }}
-                  className="pointer-events-none absolute top-4 left-4 z-10 h-3 w-3 border-t-[1.5px] border-l-[1.5px] opacity-65 transition-all duration-300 group-hover:h-4 group-hover:w-4 group-hover:opacity-100"
+                  className="pointer-events-none absolute top-4 left-4 z-10 h-3 w-3 border-t-[1.5px] border-l-[1.5px] opacity-70 transition-all duration-300 group-hover:h-4 group-hover:w-4 group-hover:opacity-100"
+                />
+                <span
+                  aria-hidden="true"
+                  style={{ borderColor: project.accentHex }}
+                  className="pointer-events-none absolute right-4 bottom-4 z-10 h-2.5 w-2.5 border-r-[1.5px] border-b-[1.5px] opacity-35 transition-all duration-300 group-hover:h-3.5 group-hover:w-3.5 group-hover:opacity-85"
                 />
 
                 <div className="relative z-10 flex items-center justify-between gap-3 pt-1">
@@ -128,7 +138,7 @@ export function ProjectIndex({
                   <h3 className="display-heading text-[clamp(26px,2.2vw,33px)] leading-[1.12] font-medium tracking-[-0.024em] text-ink">
                     {project.name}
                   </h3>
-                  <p className="mt-3 text-[15px] leading-[1.6] text-ink-secondary">
+                  <p className="mt-3 text-[15px] leading-[1.64] text-ink-secondary">
                     {project.summary}
                   </p>
                 </div>
@@ -137,7 +147,10 @@ export function ProjectIndex({
                   <span className="font-mono text-[11.5px] text-ink-muted">
                     {project.principleLine}
                   </span>
-                  <span className="inline-flex shrink-0 items-center gap-1 text-[13px] font-medium text-ink transition-transform duration-200 group-hover:translate-x-0.5">
+                  <span
+                    style={{ color: project.accentHex }}
+                    className="inline-flex shrink-0 items-center gap-1 text-[13px] font-medium transition-transform duration-200 group-hover:translate-x-0.5"
+                  >
                     <span>Monograph</span>
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </span>

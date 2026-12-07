@@ -105,8 +105,15 @@ export function SystemMonographPage({
   return (
     <article className="bg-canvas">
       {/* System Monograph Split Hero */}
-      <section className="border-b border-line bg-surface">
-        <div className="mx-auto grid w-full max-w-[1320px] grid-cols-1 items-stretch px-5 sm:px-8 xl:grid-cols-[1.05fr_0.95fr] xl:px-12">
+      <section className="paper-grain relative border-b border-line bg-surface">
+        <div
+          aria-hidden="true"
+          style={{
+            background: `radial-gradient(65% 80% at 86% 42%, ${project.accentTint}, transparent 74%)`,
+          }}
+          className="pointer-events-none absolute inset-0"
+        />
+        <div className="relative mx-auto grid w-full max-w-[1320px] grid-cols-1 items-stretch px-5 sm:px-8 xl:grid-cols-[1.05fr_0.95fr] xl:px-12">
           {/* Left Monograph Title & Lead */}
           <div className="flex flex-col justify-between py-12 sm:py-16 xl:border-r xl:border-line xl:py-18 xl:pr-12">
             <div>
@@ -147,7 +154,7 @@ export function SystemMonographPage({
 
           {/* Right Architectural Plate */}
           <div className="flex items-center border-t border-line py-8 xl:border-t-0 xl:py-12 xl:pl-10">
-            <div className="relative isolate flex min-h-[320px] w-full flex-col justify-between overflow-hidden rounded-[6px] border border-line bg-plinth p-6 shadow-[0_12px_36px_rgba(17,19,18,0.04)] sm:min-h-[370px] sm:p-8 xl:min-h-[395px] xl:p-9">
+            <div className="folio-plate-shadow relative isolate flex min-h-[320px] w-full flex-col justify-between overflow-hidden rounded-[7px] border border-line-strong/75 bg-plinth p-6 ring-1 ring-inset ring-ink/[0.03] sm:min-h-[370px] sm:p-8 xl:min-h-[395px] xl:p-9">
               <motion.span
                 key={`bar-${project.id}`}
                 aria-hidden="true"
@@ -155,7 +162,18 @@ export function SystemMonographPage({
                 animate={{ scaleX: 1 }}
                 transition={{ duration: 0.65, ease: ARCHITECTURAL_EASE }}
                 style={{ backgroundColor: project.accentHex }}
-                className="pointer-events-none absolute top-0 right-0 left-0 z-20 h-[2px] origin-left"
+                className="pointer-events-none absolute top-0 right-0 left-0 z-20 h-[2.5px] origin-left"
+              />
+
+              <span
+                aria-hidden="true"
+                style={{ borderColor: project.accentHex }}
+                className="pointer-events-none absolute top-3.5 left-3.5 z-20 h-3 w-3 border-t-[1.5px] border-l-[1.5px] opacity-75"
+              />
+              <span
+                aria-hidden="true"
+                style={{ borderColor: project.accentHex }}
+                className="pointer-events-none absolute right-3.5 bottom-3.5 z-20 h-3 w-3 border-r-[1.5px] border-b-[1.5px] opacity-40"
               />
 
               <ArchitecturalMotif
@@ -319,7 +337,13 @@ export function SystemMonographPage({
                   <h2 className="display-heading mt-2.5 text-[clamp(24px,2.2vw,30px)] leading-[1.18] font-medium tracking-[-0.024em] text-ink">
                     {section.heading}
                   </h2>
-                  <p className="mt-3.5 text-[16px] leading-[1.74] text-ink-secondary">
+                  <p
+                    className={`mt-3.5 text-[16px] leading-[1.76] text-ink-secondary ${
+                      idx === 0
+                        ? 'first-letter:float-left first-letter:mt-1 first-letter:mr-3 first-letter:font-serif first-letter:text-[52px] first-letter:leading-[0.82] first-letter:font-medium first-letter:text-ink'
+                        : ''
+                    }`}
+                  >
                     {section.body}
                   </p>
                 </motion.div>

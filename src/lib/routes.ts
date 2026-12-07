@@ -24,10 +24,10 @@ const VALID_PROJECT_IDS: readonly ProjectId[] = [
 ];
 
 const PROJECT_ACCENTS: Record<ProjectId, { readonly name: string; readonly hex: string; readonly index: string }> = {
-  pensuite: { name: 'PenSuite', hex: '#1F6B57', index: '01' },
-  pencore: { name: 'Pencore', hex: '#A85524', index: '02' },
-  'hmos-model': { name: 'HMOS Model', hex: '#5B4382', index: '03' },
-  securenetes: { name: 'Securenetes', hex: '#1E4E79', index: '04' },
+  pensuite: { name: 'PenSuite', hex: '#146350', index: '01' },
+  pencore: { name: 'Pencore', hex: '#9C4A1A', index: '02' },
+  'hmos-model': { name: 'HMOS Model', hex: '#4E347A', index: '03' },
+  securenetes: { name: 'Securenetes', hex: '#174470', index: '04' },
 };
 
 export function isProjectId(value: string): value is ProjectId {
@@ -111,7 +111,7 @@ export function getRouteMeta(route: SiteRoute): RouteMeta {
         indexLabel: '00 / 04',
         sectionLabel: 'Overview',
         breadcrumbs: [{ label: 'Ideolect' }, { label: 'Overview' }],
-        accentHex: '#111312',
+        accentHex: '#141311',
       };
     case 'systems':
       return {
@@ -122,7 +122,7 @@ export function getRouteMeta(route: SiteRoute): RouteMeta {
           { label: 'Ideolect', route: { page: 'overview' } },
           { label: 'Systems' },
         ],
-        accentHex: '#111312',
+        accentHex: '#141311',
       };
     case 'system-detail': {
       const info = PROJECT_ACCENTS[route.projectId];
@@ -147,7 +147,7 @@ export function getRouteMeta(route: SiteRoute): RouteMeta {
           { label: 'Ideolect', route: { page: 'overview' } },
           { label: 'Architecture' },
         ],
-        accentHex: '#5B4382',
+        accentHex: '#4E347A',
       };
     case 'principles':
       return {
@@ -158,7 +158,7 @@ export function getRouteMeta(route: SiteRoute): RouteMeta {
           { label: 'Ideolect', route: { page: 'overview' } },
           { label: 'Principles' },
         ],
-        accentHex: '#5B4382',
+        accentHex: '#4E347A',
       };
     case 'vision':
       return {
@@ -169,7 +169,7 @@ export function getRouteMeta(route: SiteRoute): RouteMeta {
           { label: 'Ideolect', route: { page: 'overview' } },
           { label: 'Vision' },
         ],
-        accentHex: '#A85524',
+        accentHex: '#9C4A1A',
       };
   }
 }

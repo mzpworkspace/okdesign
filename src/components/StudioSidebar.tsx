@@ -57,7 +57,13 @@ function SidebarDirectory({
   };
 
   return (
-    <div className="flex h-full flex-col justify-between">
+    <div className="relative flex h-full flex-col justify-between">
+      {/* Top Mineral Signature Rule synced to active route */}
+      <span
+        aria-hidden="true"
+        style={{ backgroundColor: meta.accentHex }}
+        className="pointer-events-none absolute top-0 right-0 left-0 h-[2px] opacity-85 transition-colors duration-300"
+      />
       {/* Brand Lockup */}
       <div>
         <div className="border-b border-line px-6 py-5">
@@ -175,11 +181,12 @@ function SidebarDirectory({
                               <span
                                 aria-hidden="true"
                                 style={{
-                                  backgroundColor: isSysActive
-                                    ? project.accentHex
-                                    : 'transparent',
+                                  backgroundColor: project.accentHex,
+                                  opacity: isSysActive ? 1 : 0.34,
                                 }}
-                                className="h-[1.5px] w-3 shrink-0 transition-colors duration-200"
+                                className={`h-[1.5px] shrink-0 transition-all duration-200 group-hover:opacity-90 ${
+                                  isSysActive ? 'w-4' : 'w-2.5 group-hover:w-3.5'
+                                }`}
                               />
                             </a>
                           </li>

@@ -38,7 +38,7 @@ export function StudioVision({ onNavigate }: StudioVisionProps) {
       ref={visionRef}
       id="vision"
       aria-labelledby="vision-heading"
-      className="overflow-hidden border-b border-line bg-mist py-14 sm:py-18 lg:py-22"
+      className="travertine-wash overflow-hidden border-b border-line bg-mist py-14 sm:py-18 lg:py-22"
     >
       <div className="mx-auto grid w-full max-w-[1320px] grid-cols-1 gap-10 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16 xl:px-12">
         <motion.div
@@ -56,9 +56,12 @@ export function StudioVision({ onNavigate }: StudioVisionProps) {
             </div>
             <h2
               id="vision-heading"
-              className="display-heading max-w-[500px] text-balance text-[clamp(34px,3.4vw,52px)] leading-[1.09] font-medium tracking-[-0.028em] text-ink"
+              className="display-heading max-w-[520px] text-balance text-[clamp(34px,3.4vw,54px)] leading-[1.07] font-medium tracking-[-0.028em] text-ink"
             >
-              {STUDIO_META.visionHeading}
+              Own weights,{' '}
+              <em className="font-serif font-normal italic text-bronze">
+                proven in the work.
+              </em>
             </h2>
           </div>
 

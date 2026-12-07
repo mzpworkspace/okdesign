@@ -35,16 +35,16 @@ export function ArchitecturalMotif({
       >
         <defs>
           <linearGradient id={`planes-fade-${variant}`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor={accentHex} stopOpacity="0.12" />
-            <stop offset="55%" stopColor={accentHex} stopOpacity="0.035" />
-            <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+            <stop offset="0%" stopColor={accentHex} stopOpacity="0.16" />
+            <stop offset="55%" stopColor={accentHex} stopOpacity="0.045" />
+            <stop offset="100%" stopColor="#FFFEFB" stopOpacity="0" />
           </linearGradient>
         </defs>
 
         <rect width="480" height="320" fill={`url(#planes-fade-${variant})`} />
 
         {/* Architectural baseline coordinate grid */}
-        <g stroke="#111312" strokeOpacity="0.055" strokeWidth="1">
+        <g stroke="#141311" strokeOpacity="0.055" strokeWidth="1">
           <line x1="0" y1="64" x2="480" y2="64" />
           <line x1="0" y1="128" x2="480" y2="128" />
           <line x1="0" y1="192" x2="480" y2="192" />
@@ -112,16 +112,16 @@ export function ArchitecturalMotif({
       >
         <defs>
           <radialGradient id={`exchange-glow-${variant}`} cx="75%" cy="48%" r="58%">
-            <stop offset="0%" stopColor={accentHex} stopOpacity="0.14" />
-            <stop offset="65%" stopColor={accentHex} stopOpacity="0.03" />
-            <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+            <stop offset="0%" stopColor={accentHex} stopOpacity="0.17" />
+            <stop offset="65%" stopColor={accentHex} stopOpacity="0.04" />
+            <stop offset="100%" stopColor="#FFFEFB" stopOpacity="0" />
           </radialGradient>
         </defs>
 
         <rect width="480" height="320" fill={`url(#exchange-glow-${variant})`} />
 
         {/* Architectural drafting axes */}
-        <g stroke="#111312" strokeOpacity="0.055" strokeWidth="1">
+        <g stroke="#141311" strokeOpacity="0.055" strokeWidth="1">
           <line x1="0" y1="160" x2="480" y2="160" />
           <line x1="355" y1="0" x2="355" y2="320" />
         </g>
@@ -207,16 +207,16 @@ export function ArchitecturalMotif({
       >
         <defs>
           <linearGradient id={`graph-fade-${variant}`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor={accentHex} stopOpacity="0.12" />
-            <stop offset="60%" stopColor={accentHex} stopOpacity="0.03" />
-            <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+            <stop offset="0%" stopColor={accentHex} stopOpacity="0.16" />
+            <stop offset="60%" stopColor={accentHex} stopOpacity="0.04" />
+            <stop offset="100%" stopColor="#FFFEFB" stopOpacity="0" />
           </linearGradient>
         </defs>
 
         <rect width="480" height="320" fill={`url(#graph-fade-${variant})`} />
 
         {/* Architectural baseline coordinate grid */}
-        <g stroke="#111312" strokeOpacity="0.05" strokeWidth="1">
+        <g stroke="#141311" strokeOpacity="0.05" strokeWidth="1">
           <line x1="0" y1="80" x2="480" y2="80" />
           <line x1="0" y1="160" x2="480" y2="160" />
           <line x1="0" y1="240" x2="480" y2="240" />
@@ -308,9 +308,9 @@ export function ArchitecturalMotif({
     >
       <defs>
         <radialGradient id={`lattice-glow-${variant}`} cx="78%" cy="50%" r="56%">
-          <stop offset="0%" stopColor={accentHex} stopOpacity="0.14" />
-          <stop offset="65%" stopColor={accentHex} stopOpacity="0.03" />
-          <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+          <stop offset="0%" stopColor={accentHex} stopOpacity="0.17" />
+          <stop offset="65%" stopColor={accentHex} stopOpacity="0.04" />
+          <stop offset="100%" stopColor="#FFFEFB" stopOpacity="0" />
         </radialGradient>
       </defs>
 
