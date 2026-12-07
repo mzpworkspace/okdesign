@@ -7,7 +7,7 @@ import { serializeRoute, type SiteRoute } from '../../lib/routes';
 import { ArchitecturalMotif } from '../ArchitecturalMotif';
 import {
   AttackGraphCutDiagram,
-  SecurityExchangeDiagram,
+  InterceptPlanesDiagram,
   SevenLayerDiagram,
 } from '../ArchitectureMonograph';
 
@@ -86,21 +86,21 @@ export function SystemMonographPage({
       ? 'Cross-layer topology'
       : project.id === 'securenetes'
         ? 'Attack-graph minimum cut'
-        : 'Coupled security architecture';
+        : 'Protocol interception planes';
 
   const diagramHeading =
     project.id === 'hmos-model'
       ? 'Seven jointly learned layers exchanging intelligence in both directions.'
       : project.id === 'securenetes'
         ? 'Fewest verified fixes to cut every path from internet to critical assets.'
-        : 'PenSuite and Pencore operate in one live bidirectional loop.';
+        : 'Structured interception planes from live wire to minimal redacted proof.';
 
   const diagramBody =
     project.id === 'hmos-model'
       ? 'Every layer shares formal constraints, counterexamples, and algorithmic hypotheses simultaneously—never a rigid one-way pipeline.'
       : project.id === 'securenetes'
         ? 'Securenetes maps real paths to secrets, cluster-admin, host nodes, and databases, verifies minimum-cut fixes before shipping, and locks regressions with a Kubernetes admission gate.'
-        : 'Live protocol traces flow from PenSuite into Pencore, and surgical verification hypotheses return immediately—keeping observation, reachable sink, and demonstrated impact strictly separated.';
+        : 'PenSuite captures live HTTP and session state as structured planes, replays targeted mutations across roles to expose authorization seams, and exports minimal redacted proof.';
 
   return (
     <article className="bg-canvas">
@@ -439,26 +439,6 @@ export function SystemMonographPage({
                 <span>Explore architecture</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
-              {(project.id === 'pensuite' || project.id === 'pencore') && (
-                <a
-                  href={serializeRoute({
-                    page: 'system-detail',
-                    projectId: project.id === 'pensuite' ? 'pencore' : 'pensuite',
-                  })}
-                  onClick={(e) =>
-                    handleNav(e, {
-                      page: 'system-detail',
-                      projectId: project.id === 'pensuite' ? 'pencore' : 'pensuite',
-                    })
-                  }
-                  className="inline-flex min-h-[44px] items-center gap-2 px-3 text-[13.5px] font-medium text-ink-secondary transition-colors duration-200 hover:text-ink"
-                >
-                  <span>
-                    Inspect {project.id === 'pensuite' ? 'Pencore' : 'PenSuite'}
-                  </span>
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              )}
             </div>
           </div>
 
@@ -468,7 +448,7 @@ export function SystemMonographPage({
             ) : project.id === 'securenetes' ? (
               <AttackGraphCutDiagram />
             ) : (
-              <SecurityExchangeDiagram />
+              <InterceptPlanesDiagram />
             )}
           </div>
         </div>

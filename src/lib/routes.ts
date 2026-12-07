@@ -18,16 +18,14 @@ export interface RouteMeta {
 
 const VALID_PROJECT_IDS: readonly ProjectId[] = [
   'pensuite',
-  'pencore',
   'hmos-model',
   'securenetes',
 ];
 
 const PROJECT_ACCENTS: Record<ProjectId, { readonly name: string; readonly hex: string; readonly index: string }> = {
   pensuite: { name: 'PenSuite', hex: '#047857', index: '01' },
-  pencore: { name: 'Pencore', hex: '#C84316', index: '02' },
-  'hmos-model': { name: 'HMOS Model', hex: '#5B37D6', index: '03' },
-  securenetes: { name: 'Securenetes', hex: '#144EB8', index: '04' },
+  'hmos-model': { name: 'HMOS Model', hex: '#5B37D6', index: '02' },
+  securenetes: { name: 'Securenetes', hex: '#144EB8', index: '03' },
 };
 
 export function isProjectId(value: string): value is ProjectId {
@@ -128,7 +126,7 @@ export function getRouteMeta(route: SiteRoute): RouteMeta {
       const info = PROJECT_ACCENTS[route.projectId];
       return {
         title: `${info.name} — Ideolect`,
-        indexLabel: `01.${info.index} / 04`,
+        indexLabel: `01.${info.index} / 03`,
         sectionLabel: info.name,
         breadcrumbs: [
           { label: 'Ideolect', route: { page: 'overview' } },

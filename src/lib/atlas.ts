@@ -1,6 +1,6 @@
-export type ProjectId = 'pensuite' | 'pencore' | 'hmos-model' | 'securenetes';
+export type ProjectId = 'pensuite' | 'hmos-model' | 'securenetes';
 
-export type MotifId = 'planes' | 'exchange' | 'lattice' | 'graph';
+export type MotifId = 'planes' | 'lattice' | 'graph';
 
 export interface BriefSection {
   readonly heading: string;
@@ -47,7 +47,7 @@ export interface ModelPillar {
 }
 
 export interface ArchitectureMode {
-  readonly id: 'exchange' | 'seven-layer' | 'attack-graph';
+  readonly id: 'intercept-planes' | 'seven-layer' | 'attack-graph';
   readonly label: string;
   readonly kicker: string;
   readonly heading: string;

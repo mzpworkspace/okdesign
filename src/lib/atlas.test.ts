@@ -19,7 +19,7 @@ test('stepProjectIndex cycles forward and backward cleanly', () => {
 
 test('resolveProjectById resolves exact entries and handles missing values', () => {
   assert.equal(resolveProjectById(PROJECTS, 'pensuite')?.name, 'PenSuite');
-  assert.equal(resolveProjectById(PROJECTS, 'pencore')?.name, 'Pencore');
+  assert.equal(resolveProjectById(PROJECTS, 'pencore'), null);
   assert.equal(resolveProjectById(PROJECTS, 'hmos-model')?.name, 'HMOS Model');
   assert.equal(resolveProjectById(PROJECTS, 'securenetes')?.name, 'Securenetes');
   assert.equal(resolveProjectById(PROJECTS, 'cortex'), null);
@@ -28,7 +28,7 @@ test('resolveProjectById resolves exact entries and handles missing values', () 
 
 test('all portfolio sections define complete editorial copy and zero confidential or off-brand leaks', () => {
   assert.equal(STUDIO_META.brand, 'Ideolect');
-  assert.equal(PROJECTS.length, 4);
+  assert.equal(PROJECTS.length, 3);
   assert.equal(MODEL_PILLARS.length, 4);
   assert.equal(ARCHITECTURE_MODES.length, 3);
 
@@ -73,5 +73,5 @@ test('all portfolio sections define complete editorial copy and zero confidentia
 
   assert.deepEqual(findConfidentialLeaks(allCopy), []);
   const joinedCopy = allCopy.join(' ');
-  assert.doesNotMatch(joinedCopy, /\b41\b|\b133\b|7 of 13|9\/10|Kubernetes Goat/i);
+  assert.doesNotMatch(joinedCopy, /\b41\b|\b133\b|7 of 13|9\/10|Kubernetes Goat|\bpencore\b/i);
 });

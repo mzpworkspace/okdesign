@@ -53,8 +53,16 @@ export function ProjectIndex({
           </motion.div>
         )}
 
-        {/* Balanced 2x2 Architectural Poster Grid */}
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-6">
+        {/* Balanced Architectural Poster Grid (3-column triptych for 3 systems, 2-col or single when filtered) */}
+        <div
+          className={`grid grid-cols-1 gap-5 lg:gap-6 ${
+            projects.length === 1
+              ? 'max-w-[540px]'
+              : projects.length === 2
+                ? 'md:grid-cols-2'
+                : 'md:grid-cols-2 xl:grid-cols-3'
+          }`}
+        >
           {projects.map((project, index) => (
             <motion.button
               key={project.id}

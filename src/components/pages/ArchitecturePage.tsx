@@ -91,7 +91,7 @@ export function ArchitecturePage({ onNavigate }: ArchitecturePageProps) {
           <div className="mb-5 font-mono text-[11.5px] tracking-[0.09em] text-ink-muted">
             Inspect system monographs
           </div>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             {PROJECTS.map((project) => (
               <a
                 key={project.id}

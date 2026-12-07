@@ -65,13 +65,13 @@ export function VisionPage({ onNavigate }: VisionPageProps) {
         </div>
       </section>
 
-      {/* Continuum of Four Systems */}
+      {/* Continuum of Three Systems */}
       <section className="border-b border-line bg-surface py-14 sm:py-18">
         <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-8 xl:px-12">
           <div className="mb-8 font-mono text-[12px] tracking-[0.09em] text-ink-muted">
-            One continuous discipline across four systems
+            One continuous discipline across three systems
           </div>
-          <div className="grid grid-cols-1 divide-y divide-line border-t border-line md:grid-cols-2 md:divide-y-0">
+          <div className="grid grid-cols-1 divide-y divide-line border-t border-line lg:grid-cols-3 lg:divide-x lg:divide-y-0">
             {PROJECTS.map((project, idx) => (
               <a
                 key={project.id}
@@ -85,9 +85,9 @@ export function VisionPage({ onNavigate }: VisionPageProps) {
                     projectId: project.id,
                   })
                 }
-                className={`group flex flex-col justify-between py-8 transition-colors duration-200 hover:bg-canvas/70 md:px-7 ${
-                  idx % 2 === 0 ? 'md:pl-0' : 'md:border-l md:border-line md:pr-0'
-                } ${idx >= 2 ? 'md:border-t md:border-line' : ''}`}
+                className={`group flex flex-col justify-between py-8 transition-colors duration-200 hover:bg-canvas/70 lg:px-7 ${
+                  idx === 0 ? 'lg:pl-0' : ''
+                } ${idx === PROJECTS.length - 1 ? 'lg:pr-0' : ''}`}
               >
                 <div>
                   <span

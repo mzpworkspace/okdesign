@@ -222,209 +222,164 @@ export function SevenLayerDiagram() {
   );
 }
 
-type ExchangeFocus = 'both' | 'trace' | 'hypothesis';
+type PlaneFocus = 'intercept' | 'replay' | 'proof';
 
-const EXCHANGE_META: Record<
-  ExchangeFocus,
+const PLANE_META: Record<
+  PlaneFocus,
   { readonly label: string; readonly detail: string; readonly color: string }
 > = {
-  both: {
-    label: 'Closed bidirectional loop',
+  intercept: {
+    label: '01 · Live protocol interception',
     detail:
-      'PenSuite and Pencore exchange live state and surgical hypotheses continuously while keeping observation, sink, and impact separate.',
-    color: '#0F1110',
-  },
-  trace: {
-    label: 'PenSuite → Pencore · Live trace & state',
-    detail:
-      'Exact HTTP/TLS sessions, multi-role state diffs, and observed boundaries stream directly into Pencore.',
+      'Captures structured HTTP/TLS requests, headers, and session state directly from the wire without flat log noise.',
     color: '#047857',
   },
-  hypothesis: {
-    label: 'Pencore → PenSuite · Targeted hypothesis',
+  replay: {
+    label: '02 · Multi-role session replay',
     detail:
-      'Pencore returns minimal, bounded verification checks so PenSuite proves real reachability without noisy fuzzing.',
-    color: '#C84316',
+      'Replays targeted mutations across distinct identities side by side to isolate real authorization boundaries.',
+    color: '#0F1110',
+  },
+  proof: {
+    label: '03 · Minimal redacted proof',
+    detail:
+      'Reduces every confirmed finding to the smallest reproducible exchange with credentials automatically redacted.',
+    color: '#047857',
   },
 };
 
-export function SecurityExchangeDiagram() {
-  const [focus, setFocus] = useState<ExchangeFocus>('both');
-  const activeMeta = EXCHANGE_META[focus];
-  const traceActive = focus === 'both' || focus === 'trace';
-  const hypActive = focus === 'both' || focus === 'hypothesis';
+export function InterceptPlanesDiagram() {
+  const [focus, setFocus] = useState<PlaneFocus>('intercept');
+  const activeMeta = PLANE_META[focus];
+
+  const planes: readonly {
+    readonly id: PlaneFocus;
+    readonly x: number;
+    readonly label: string;
+    readonly sub: string;
+  }[] = [
+    { id: 'intercept', x: 24, label: 'INTERCEPT', sub: 'Wire trace' },
+    { id: 'replay', x: 138, label: 'REPLAY', sub: 'Role diff' },
+    { id: 'proof', x: 252, label: 'PROOF', sub: 'Redacted' },
+  ];
 
   return (
     <div className="flex w-full max-w-[420px] flex-col items-center">
       <svg
         viewBox="0 0 360 284"
         role="img"
-        aria-label="Interactive architectural diagram of bidirectional intelligence exchange between PenSuite and Pencore"
+        aria-label="Interactive architectural diagram of PenSuite protocol interception planes from live wire capture through multi-role replay to minimal redacted proof"
         className="h-auto w-full max-w-[360px]"
       >
-        <line x1="28" y1="142" x2="332" y2="142" stroke="#E3E0D8" strokeWidth="1" />
+        <line x1="18" y1="142" x2="342" y2="142" stroke="#E3E0D8" strokeWidth="1" />
 
-        {/* Left architectural plane: PenSuite */}
-        <g
-          onMouseEnter={() => setFocus('trace')}
-          onClick={() => setFocus((prev) => (prev === 'trace' ? 'both' : 'trace'))}
-          className="cursor-pointer"
-        >
-          <rect
-            x="30"
-            y="90"
-            width="96"
-            height="104"
-            rx="4"
-            fill="#FFFFFF"
-            stroke="#047857"
-            strokeWidth={traceActive ? 1.6 : 1}
-            strokeOpacity={traceActive ? 1 : 0.4}
-          />
-          <line x1="45" y1="120" x2="111" y2="120" stroke="#047857" strokeOpacity="0.35" strokeWidth="1" />
-          <line x1="45" y1="136" x2="103" y2="136" stroke="#047857" strokeOpacity="0.25" strokeWidth="1" />
-          <line x1="45" y1="152" x2="111" y2="152" stroke="#047857" strokeOpacity="0.35" strokeWidth="1" />
-          <text
-            x="78"
-            y="176"
-            textAnchor="middle"
-            fill="#047857"
-            fontSize="10"
-            fontFamily="'JetBrains Mono Variable', ui-monospace, monospace"
-            letterSpacing="0.06em"
-          >
-            PENSUITE
-          </text>
-        </g>
-
-        {/* Right architectural knot: Pencore */}
-        <g
-          onMouseEnter={() => setFocus('hypothesis')}
-          onClick={() =>
-            setFocus((prev) => (prev === 'hypothesis' ? 'both' : 'hypothesis'))
-          }
-          className="cursor-pointer"
-        >
-          <rect
-            x="234"
-            y="90"
-            width="96"
-            height="104"
-            rx="4"
-            fill="#FFFFFF"
-            stroke="#C84316"
-            strokeWidth={hypActive ? 1.6 : 1}
-            strokeOpacity={hypActive ? 1 : 0.4}
-          />
-          <circle cx="282" cy="132" r="20" fill="none" stroke="#C84316" strokeOpacity="0.45" strokeWidth="1.2" />
-          <circle cx="282" cy="132" r="10" fill="none" stroke="#C84316" strokeWidth="1.2" />
-          <text
-            x="282"
-            y="176"
-            textAnchor="middle"
-            fill="#C84316"
-            fontSize="10"
-            fontFamily="'JetBrains Mono Variable', ui-monospace, monospace"
-            letterSpacing="0.06em"
-          >
-            PENCORE
-          </text>
-        </g>
-
-        {/* Upper arc: PenSuite -> Pencore */}
+        {/* Animated wire signal flowing through all three planes */}
         <path
-          d="M 126 116 C 158 70, 202 70, 232 114"
+          d="M 108 142 L 138 142 M 222 142 L 252 142"
           fill="none"
           stroke="#047857"
-          strokeOpacity={traceActive ? 0.48 : 0.16}
-          strokeWidth={traceActive ? 1.4 : 1}
+          strokeOpacity="0.45"
+          strokeWidth="1.4"
         />
-        <path
-          d="M 225 110 L 233 115 L 231 106"
+        <motion.path
+          d="M 108 142 L 138 142 M 222 142 L 252 142"
           fill="none"
           stroke="#047857"
-          strokeOpacity={traceActive ? 1 : 0.25}
-          strokeWidth="1.4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
+          strokeWidth="2.1"
+          strokeDasharray="10 26"
+          animate={{ strokeDashoffset: [36, 0] }}
+          transition={{ duration: 1.8, repeat: Infinity, ease: 'linear' }}
         />
-        {traceActive && (
-          <motion.path
-            d="M 126 116 C 158 70, 202 70, 232 114"
-            fill="none"
-            stroke="#047857"
-            strokeWidth="2.1"
-            strokeDasharray="18 140"
-            animate={{ strokeDashoffset: [158, 0] }}
-            transition={{ duration: 2.8, repeat: Infinity, ease: 'linear' }}
-          />
-        )}
 
-        {/* Lower arc: Pencore -> PenSuite */}
-        <path
-          d="M 234 168 C 202 214, 158 214, 128 170"
-          fill="none"
-          stroke="#C84316"
-          strokeOpacity={hypActive ? 0.48 : 0.16}
-          strokeWidth={hypActive ? 1.4 : 1}
-        />
-        <path
-          d="M 135 174 L 127 169 L 129 178"
-          fill="none"
-          stroke="#C84316"
-          strokeOpacity={hypActive ? 1 : 0.25}
-          strokeWidth="1.4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        {hypActive && (
-          <motion.path
-            d="M 234 168 C 202 214, 158 214, 128 170"
-            fill="none"
-            stroke="#C84316"
-            strokeWidth="2.1"
-            strokeDasharray="18 140"
-            animate={{ strokeDashoffset: [158, 0] }}
-            transition={{ duration: 2.8, repeat: Infinity, ease: 'linear' }}
-          />
-        )}
-
-        {/* Center verification node */}
-        <circle cx="180" cy="142" r="5" fill="#0F1110" />
-        <text
-          x="180"
-          y="60"
-          textAnchor="middle"
-          fill="#047857"
-          fillOpacity={traceActive ? 1 : 0.45}
-          fontSize="9.5"
-          fontFamily="'JetBrains Mono Variable', ui-monospace, monospace"
-          letterSpacing="0.05em"
-        >
-          Live trace &amp; state
-        </text>
-        <text
-          x="180"
-          y="228"
-          textAnchor="middle"
-          fill="#C84316"
-          fillOpacity={hypActive ? 1 : 0.45}
-          fontSize="9.5"
-          fontFamily="'JetBrains Mono Variable', ui-monospace, monospace"
-          letterSpacing="0.05em"
-        >
-          Targeted hypothesis
-        </text>
+        {/* Three structured PenSuite planes */}
+        {planes.map((plane, idx) => {
+          const isSelected = focus === plane.id;
+          return (
+            <g
+              key={plane.id}
+              onMouseEnter={() => setFocus(plane.id)}
+              onClick={() => setFocus(plane.id)}
+              className="cursor-pointer"
+            >
+              <rect
+                x={plane.x}
+                y="84"
+                width="84"
+                height="116"
+                rx="4"
+                fill={isSelected ? '#ECFDF5' : '#FFFFFF'}
+                stroke={isSelected ? '#047857' : '#C5C0B6'}
+                strokeWidth={isSelected ? 1.75 : 1.1}
+              />
+              <line
+                x1={plane.x + 12}
+                y1="108"
+                x2={plane.x + 72}
+                y2="108"
+                stroke="#047857"
+                strokeOpacity={isSelected ? 0.65 : 0.28}
+                strokeWidth="1.2"
+              />
+              <line
+                x1={plane.x + 12}
+                y1="124"
+                x2={plane.x + (idx === 2 ? 56 : 66)}
+                y2="124"
+                stroke="#047857"
+                strokeOpacity={isSelected ? 0.45 : 0.2}
+                strokeWidth="1.2"
+              />
+              <line
+                x1={plane.x + 12}
+                y1="140"
+                x2={plane.x + 72}
+                y2="140"
+                stroke="#047857"
+                strokeOpacity={isSelected ? 0.65 : 0.28}
+                strokeWidth="1.2"
+              />
+              <circle
+                cx={plane.x + 42}
+                cy="158"
+                r={isSelected ? 4 : 3}
+                fill={isSelected ? '#047857' : '#FFFFFF'}
+                stroke="#047857"
+                strokeWidth="1.4"
+              />
+              <text
+                x={plane.x + 42}
+                y="181"
+                textAnchor="middle"
+                fill={isSelected ? '#047857' : '#0F1110'}
+                fontSize="9.5"
+                fontFamily="'JetBrains Mono Variable', ui-monospace, monospace"
+                letterSpacing="0.06em"
+              >
+                {plane.label}
+              </text>
+              <text
+                x={plane.x + 42}
+                y="218"
+                textAnchor="middle"
+                fill="#5F6360"
+                fontSize="9"
+                fontFamily="'JetBrains Mono Variable', ui-monospace, monospace"
+              >
+                {plane.sub}
+              </text>
+            </g>
+          );
+        })}
       </svg>
 
-      {/* Interactive Loop Inspector */}
+      {/* Interactive Plane Inspector */}
       <div className="mt-2 w-full border-t border-line bg-surface/90 pt-3">
         <div className="grid grid-cols-3 gap-1">
           {(
             [
-              ['both', 'Full loop'],
-              ['trace', 'Trace →'],
-              ['hypothesis', '← Verify'],
+              ['intercept', '01 Intercept'],
+              ['replay', '02 Replay'],
+              ['proof', '03 Proof'],
             ] as const
           ).map(([key, label]) => {
             const isSelected = focus === key;
@@ -436,7 +391,7 @@ export function SecurityExchangeDiagram() {
                 onClick={() => setFocus(key)}
                 className={`min-h-[44px] cursor-pointer rounded-[3px] font-mono text-[11px] transition-colors duration-150 ${
                   isSelected
-                    ? 'bg-ink font-medium text-canvas'
+                    ? 'bg-jade font-medium text-canvas'
                     : 'text-ink-muted hover:bg-mist hover:text-ink'
                 }`}
               >
@@ -884,8 +839,8 @@ export function ArchitectureMonograph({
             >
               {activeMode.id === 'seven-layer' ? (
                 <SevenLayerDiagram />
-              ) : activeMode.id === 'exchange' ? (
-                <SecurityExchangeDiagram />
+              ) : activeMode.id === 'intercept-planes' ? (
+                <InterceptPlanesDiagram />
               ) : (
                 <AttackGraphCutDiagram />
               )}

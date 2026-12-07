@@ -18,9 +18,9 @@ const FILTER_TABS: readonly {
   readonly label: string;
   readonly count: string;
 }[] = [
-  { id: 'all', label: 'All instruments', count: '04' },
+  { id: 'all', label: 'All instruments', count: '03' },
   { id: 'security', label: 'Security & infrastructure', count: '02' },
-  { id: 'reasoning', label: 'Intelligence & reasoning', count: '02' },
+  { id: 'reasoning', label: 'Reasoning & intelligence', count: '01' },
 ];
 
 export function SystemsDirectoryPage({
@@ -36,9 +36,7 @@ export function SystemsDirectoryPage({
         (p) => p.id === 'pensuite' || p.id === 'securenetes',
       );
     }
-    return PROJECTS.filter(
-      (p) => p.id === 'pencore' || p.id === 'hmos-model',
-    );
+    return PROJECTS.filter((p) => p.id === 'hmos-model');
   }, [filter]);
 
   const handleNav = (
@@ -136,7 +134,7 @@ export function SystemsDirectoryPage({
               </h2>
             </div>
             <span className="font-mono text-[12px] tabular-nums text-ink-muted">
-              0{visibleProjects.length} of 04 independent instruments by Ideolect
+              0{visibleProjects.length} of 03 independent instruments by Ideolect
             </span>
           </div>
 

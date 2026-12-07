@@ -151,7 +151,7 @@ export function CommandNavigator({
                     No matching system or monograph chapter.
                   </p>
                   <p className="mt-1 font-mono text-[12px] text-ink-muted">
-                    Try &ldquo;Securenetes&rdquo;, &ldquo;Admission gate&rdquo;, &ldquo;HMOS&rdquo;, or &ldquo;Pencore&rdquo;.
+                    Try &ldquo;PenSuite&rdquo;, &ldquo;HMOS&rdquo;, &ldquo;Securenetes&rdquo;, or &ldquo;Admission gate&rdquo;.
                   </p>
                 </div>
               ) : (

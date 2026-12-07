@@ -31,8 +31,8 @@ function readInitialRoute(): SiteRoute {
 
 export default function App() {
   const [route, setRoute] = useState<SiteRoute>(readInitialRoute);
-  // Default Atlas plate to Pencore (index 1)
-  const [atlasIndex, setAtlasIndex] = useState<number>(1);
+  // Default Atlas plate to PenSuite (index 0)
+  const [atlasIndex, setAtlasIndex] = useState<number>(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [commandOpen, setCommandOpen] = useState<boolean>(false);
 

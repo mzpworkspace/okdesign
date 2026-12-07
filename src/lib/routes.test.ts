@@ -15,10 +15,6 @@ test('parseRouteFromHash resolves all website pages and system monographs', () =
     page: 'system-detail',
     projectId: 'pensuite',
   });
-  assert.deepEqual(parseRouteFromHash('#/systems/pencore/'), {
-    page: 'system-detail',
-    projectId: 'pencore',
-  });
   assert.deepEqual(parseRouteFromHash('#/systems/hmos-model'), {
     page: 'system-detail',
     projectId: 'hmos-model',
@@ -32,7 +28,8 @@ test('parseRouteFromHash resolves all website pages and system monographs', () =
   assert.deepEqual(parseRouteFromHash('#/vision'), { page: 'vision' });
 });
 
-test('parseRouteFromHash falls back safely on unknown paths or unknown systems', () => {
+test('parseRouteFromHash falls back safely on unknown paths or removed systems', () => {
+  assert.deepEqual(parseRouteFromHash('#/systems/pencore/'), { page: 'systems' });
   assert.deepEqual(parseRouteFromHash('#/systems/unknown'), { page: 'systems' });
   assert.deepEqual(parseRouteFromHash('#/does-not-exist'), { page: 'overview' });
 });
@@ -42,7 +39,6 @@ test('serializeRoute round-trips cleanly with parseRouteFromHash and exposes val
     { page: 'overview' as const },
     { page: 'systems' as const },
     { page: 'system-detail' as const, projectId: 'pensuite' as const },
-    { page: 'system-detail' as const, projectId: 'pencore' as const },
     { page: 'system-detail' as const, projectId: 'hmos-model' as const },
     { page: 'system-detail' as const, projectId: 'securenetes' as const },
     { page: 'architecture' as const },
