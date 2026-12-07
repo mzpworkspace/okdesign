@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Menu, X } from 'lucide-react';
+import { Menu, Search, X } from 'lucide-react';
 import { PROJECTS, STUDIO_META } from '../content/portfolio';
 import {
   getRouteMeta,
@@ -15,6 +15,7 @@ interface StudioSidebarProps {
   readonly mobileOpen: boolean;
   readonly onToggleMobile: (open: boolean) => void;
   readonly onNavigate: (route: SiteRoute) => void;
+  readonly onOpenSearch: () => void;
 }
 
 interface PrimaryNavItem {
@@ -36,10 +37,12 @@ const ARCHITECTURAL_EASE = [0.22, 1, 0.36, 1] as const;
 function SidebarDirectory({
   route,
   onNavigate,
+  onOpenSearch,
   layoutScope,
 }: {
   readonly route: SiteRoute;
   readonly onNavigate: (next: SiteRoute) => void;
+  readonly onOpenSearch: () => void;
   readonly layoutScope: 'desktop' | 'mobile';
 }) {
   const meta = getRouteMeta(route);
@@ -72,9 +75,26 @@ function SidebarDirectory({
           </p>
         </div>
 
+        {/* Quiet Index Quick-Jump Trigger */}
+        <div className="border-b border-line px-4 py-3">
+          <button
+            type="button"
+            onClick={onOpenSearch}
+            className="flex min-h-[44px] w-full cursor-pointer items-center justify-between rounded-[4px] border border-line bg-canvas/80 px-3 text-[13px] text-ink-muted transition-colors duration-200 hover:border-line-strong hover:bg-canvas hover:text-ink"
+          >
+            <span className="inline-flex items-center gap-2">
+              <Search className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Quick jump</span>
+            </span>
+            <kbd className="rounded-[3px] border border-line bg-surface px-1.5 py-0.5 font-mono text-[10.5px] text-ink-muted">
+              ⌘K
+            </kbd>
+          </button>
+        </div>
+
         {/* Editorial Directory */}
-        <nav aria-label="Site directory" className="px-4 py-6">
-          <div className="mb-3 px-2.5 font-mono text-[11px] tracking-[0.09em] text-ink-muted">
+        <nav aria-label="Site directory" className="px-4 py-5">
+          <div className="mb-2.5 px-2.5 font-mono text-[11px] tracking-[0.09em] text-ink-muted">
             Directory
           </div>
 
@@ -193,6 +213,7 @@ export function StudioSidebar({
   mobileOpen,
   onToggleMobile,
   onNavigate,
+  onOpenSearch,
 }: StudioSidebarProps) {
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const meta = getRouteMeta(route);
@@ -227,6 +248,11 @@ export function StudioSidebar({
     onNavigate(next);
   };
 
+  const handleMobileSearch = () => {
+    onToggleMobile(false);
+    onOpenSearch();
+  };
+
   return (
     <>
       {/* Persistent Desktop Architectural Sidebar */}
@@ -237,6 +263,7 @@ export function StudioSidebar({
         <SidebarDirectory
           route={route}
           onNavigate={onNavigate}
+          onOpenSearch={onOpenSearch}
           layoutScope="desktop"
         />
       </aside>
@@ -257,10 +284,18 @@ export function StudioSidebar({
           <span>{STUDIO_META.brand}</span>
         </a>
 
-        <div className="flex items-center gap-3">
-          <span className="font-mono text-[11.5px] text-ink-muted">
+        <div className="flex items-center gap-2">
+          <span className="hidden font-mono text-[11.5px] text-ink-muted sm:inline">
             {meta.sectionLabel}
           </span>
+          <button
+            type="button"
+            onClick={onOpenSearch}
+            aria-label="Open quick jump navigator"
+            className="grid h-[44px] w-[44px] cursor-pointer place-items-center rounded-[4px] border border-line bg-surface text-ink transition-colors duration-200 hover:border-ink hover:bg-mist"
+          >
+            <Search className="h-4 w-4" aria-hidden="true" />
+          </button>
           <button
             type="button"
             onClick={() => onToggleMobile(!mobileOpen)}
@@ -315,6 +350,7 @@ export function StudioSidebar({
               <SidebarDirectory
                 route={route}
                 onNavigate={handleMobileNavigate}
+                onOpenSearch={handleMobileSearch}
                 layoutScope="mobile"
               />
             </motion.div>

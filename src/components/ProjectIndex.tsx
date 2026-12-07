@@ -7,6 +7,7 @@ import { ArchitecturalMotif } from './ArchitecturalMotif';
 interface ProjectIndexProps {
   readonly onSelectProject: (project: ProjectEntry) => void;
   readonly showHeader?: boolean;
+  readonly projects?: readonly ProjectEntry[];
 }
 
 const ARCHITECTURAL_EASE = [0.22, 1, 0.36, 1] as const;
@@ -14,6 +15,7 @@ const ARCHITECTURAL_EASE = [0.22, 1, 0.36, 1] as const;
 export function ProjectIndex({
   onSelectProject,
   showHeader = true,
+  projects = PROJECTS,
 }: ProjectIndexProps) {
   return (
     <section
@@ -51,19 +53,19 @@ export function ProjectIndex({
           </motion.div>
         )}
 
-        {/* Balanced 2x2 Architectural Poster Grid for 4 Systems */}
+        {/* Balanced 2x2 Architectural Poster Grid */}
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-6">
-          {PROJECTS.map((project, index) => (
+          {projects.map((project, index) => (
             <motion.button
               key={project.id}
               type="button"
               onClick={() => onSelectProject(project)}
-              initial={{ opacity: 0, y: 24 }}
+              initial={showHeader ? { opacity: 0, y: 20 } : { opacity: 0, y: 8 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{
-                duration: 0.62,
-                delay: (index % 2) * 0.08,
+                duration: showHeader ? 0.56 : 0.3,
+                delay: showHeader ? (index % 2) * 0.07 : 0,
                 ease: ARCHITECTURAL_EASE,
               }}
               whileHover={{ y: -5 }}

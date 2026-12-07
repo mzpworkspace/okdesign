@@ -36,14 +36,7 @@ export interface ProjectEntry {
   readonly lead: string;
   readonly specs: readonly ProjectSpecItem[];
   readonly sections: readonly BriefSection[];
-  readonly capabilities?: readonly ProjectCapabilityItem[];
-  readonly benchmarkNote?: {
-    readonly suite: string;
-    readonly caughtFull: number;
-    readonly caughtPartial: number;
-    readonly total: number;
-    readonly statement: string;
-  };
+  readonly integrations?: readonly ProjectCapabilityItem[];
 }
 
 export interface ModelPillar {

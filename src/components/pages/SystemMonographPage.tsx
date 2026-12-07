@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { MODEL_PILLARS, PROJECTS } from '../../content/portfolio';
@@ -21,6 +22,50 @@ export function SystemMonographPage({
   project,
   onNavigate,
 }: SystemMonographPageProps) {
+  const [activeChapterIdx, setActiveChapterIdx] = useState<number>(0);
+
+  useEffect(() => {
+    setActiveChapterIdx(0);
+    if (typeof window === 'undefined' || typeof IntersectionObserver === 'undefined') {
+      return;
+    }
+
+    const targets = project.sections
+      .map((_, idx) => document.getElementById(`chapter-${project.id}-${idx + 1}`))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (targets.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort(
+            (a, b) =>
+              Math.abs(a.boundingClientRect.top) - Math.abs(b.boundingClientRect.top),
+          );
+        const topEntry = visible[0];
+        if (!topEntry) return;
+        const idxAttr = topEntry.target.getAttribute('data-chapter-index');
+        if (idxAttr !== null) {
+          setActiveChapterIdx(Number(idxAttr));
+        }
+      },
+      { rootMargin: '-18% 0px -55% 0px', threshold: 0.1 },
+    );
+
+    targets.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [project.id, project.sections]);
+
+  const handleJumpChapter = (chapterId: string, idx: number) => {
+    setActiveChapterIdx(idx);
+    const el = document.getElementById(chapterId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   const currentIdx = PROJECTS.findIndex((item) => item.id === project.id);
   const prevProject =
     PROJECTS[stepProjectIndex(currentIdx, -1, PROJECTS.length)] ?? PROJECTS[0];
@@ -185,7 +230,7 @@ export function SystemMonographPage({
       {/* Asymmetric Long-Form Editorial Monograph Spread */}
       <section className="border-b border-line bg-surface py-14 sm:py-18 lg:py-22">
         <div className="mx-auto grid w-full max-w-[1320px] grid-cols-1 gap-10 px-5 sm:px-8 lg:grid-cols-[0.34fr_0.66fr] lg:gap-14 xl:px-12">
-          {/* Left Margin Chapter Rail */}
+          {/* Left Sticky Interactive Chapter Rail */}
           <div className="lg:sticky lg:top-[82px] lg:self-start">
             <div
               style={{ color: project.accentHex }}
@@ -202,51 +247,90 @@ export function SystemMonographPage({
               {project.summary}
             </p>
 
-            <ol className="mt-7 space-y-2 border-t border-line pt-5 font-mono text-[12px] text-ink-muted">
-              {project.sections.map((section, idx) => (
-                <li key={section.heading} className="flex items-baseline gap-2.5">
-                  <span className="tabular-nums text-ink-muted">0{idx + 1}</span>
-                  <span className="text-ink-secondary">{section.heading}</span>
-                </li>
-              ))}
-            </ol>
+            <nav
+              aria-label="Monograph chapters"
+              className="mt-7 border-t border-line pt-4"
+            >
+              <ol className="space-y-0.5 font-mono text-[12px]">
+                {project.sections.map((section, idx) => {
+                  const chapterId = `chapter-${project.id}-${idx + 1}`;
+                  const isActive = activeChapterIdx === idx;
+                  return (
+                    <li key={section.heading}>
+                      <button
+                        type="button"
+                        onClick={() => handleJumpChapter(chapterId, idx)}
+                        aria-current={isActive ? 'location' : undefined}
+                        className={`relative flex min-h-[44px] w-full cursor-pointer items-baseline gap-2.5 rounded-[4px] py-2 pr-2 pl-3 text-left transition-colors duration-200 ${
+                          isActive
+                            ? 'bg-canvas font-medium text-ink'
+                            : 'text-ink-muted hover:bg-canvas/60 hover:text-ink'
+                        }`}
+                      >
+                        <span
+                          aria-hidden="true"
+                          style={{
+                            backgroundColor: isActive
+                              ? project.accentHex
+                              : 'transparent',
+                          }}
+                          className="pointer-events-none absolute top-2 bottom-2 left-0 w-[2px] rounded-full transition-colors duration-200"
+                        />
+                        <span
+                          style={isActive ? { color: project.accentHex } : undefined}
+                          className="shrink-0 tabular-nums"
+                        >
+                          0{idx + 1}
+                        </span>
+                        <span className="leading-[1.4]">{section.heading}</span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ol>
+            </nav>
           </div>
 
-          {/* Right Reading Column (65ch Optimal Measure) */}
+          {/* Right Reading Column (68ch Optimal Measure) */}
           <div className="max-w-[68ch] divide-y divide-line">
-            {project.sections.map((section, idx) => (
-              <motion.div
-                key={section.heading}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{
-                  duration: 0.52,
-                  delay: idx * 0.06,
-                  ease: ARCHITECTURAL_EASE,
-                }}
-                className={idx === 0 ? 'pb-9' : 'py-9'}
-              >
-                <span
-                  style={{ color: project.accentHex }}
-                  className="font-mono text-[11.5px] tabular-nums"
+            {project.sections.map((section, idx) => {
+              const chapterId = `chapter-${project.id}-${idx + 1}`;
+              return (
+                <motion.div
+                  key={section.heading}
+                  id={chapterId}
+                  data-chapter-index={idx}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    duration: 0.52,
+                    delay: idx * 0.06,
+                    ease: ARCHITECTURAL_EASE,
+                  }}
+                  className={`scroll-mt-24 ${idx === 0 ? 'pb-9' : 'py-9'}`}
                 >
-                  0{idx + 1}
-                </span>
-                <h2 className="display-heading mt-2.5 text-[clamp(24px,2.2vw,30px)] leading-[1.18] font-medium tracking-[-0.024em] text-ink">
-                  {section.heading}
-                </h2>
-                <p className="mt-3.5 text-[16px] leading-[1.74] text-ink-secondary">
-                  {section.body}
-                </p>
-              </motion.div>
-            ))}
+                  <span
+                    style={{ color: project.accentHex }}
+                    className="font-mono text-[11.5px] tabular-nums"
+                  >
+                    0{idx + 1}
+                  </span>
+                  <h2 className="display-heading mt-2.5 text-[clamp(24px,2.2vw,30px)] leading-[1.18] font-medium tracking-[-0.024em] text-ink">
+                    {section.heading}
+                  </h2>
+                  <p className="mt-3.5 text-[16px] leading-[1.74] text-ink-secondary">
+                    {section.body}
+                  </p>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* CI-Tested Capabilities & Published Benchmark (Securenetes) */}
-      {project.capabilities && (
+      {/* Integrations & Defense Surface (Securenetes) */}
+      {project.integrations && (
         <section className="border-b border-line bg-canvas py-14 sm:py-18">
           <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-8 xl:px-12">
             <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
@@ -260,21 +344,21 @@ export function SystemMonographPage({
                     style={{ backgroundColor: project.accentHex }}
                     className="inline-block h-px w-5"
                   />
-                  <span>Working code · Tested in CI</span>
+                  <span>Platform &amp; workflow integrations</span>
                 </div>
                 <h2 className="display-heading text-[clamp(28px,2.8vw,40px)] leading-[1.12] font-medium tracking-[-0.026em] text-ink">
-                  What is built today
+                  Integrations &amp; defense surface
                 </h2>
               </div>
-              <p className="max-w-[400px] text-[14.5px] leading-[1.6] text-ink-muted">
-                Every capability below ships as working, CI-tested code across cluster manifests, pipelines, and pull requests.
+              <p className="max-w-[420px] text-[14.5px] leading-[1.6] text-ink-muted">
+                Connects directly into clusters, pull requests, build pipelines, and package ecosystems without forcing a workflow rewrite.
               </p>
             </div>
 
             <div className="grid grid-cols-1 divide-y divide-line border-t border-b border-line md:grid-cols-2 md:divide-y-0 xl:grid-cols-3">
-              {project.capabilities.map((cap, idx) => (
+              {project.integrations.map((item, idx) => (
                 <div
-                  key={cap.index}
+                  key={item.index}
                   className={`py-7 ${
                     idx % 2 === 1 ? 'md:border-l md:border-line md:pl-6' : 'md:pr-6'
                   } ${idx >= 2 ? 'md:border-t md:border-line' : ''} ${
@@ -289,60 +373,17 @@ export function SystemMonographPage({
                     style={{ color: project.accentHex }}
                     className="font-mono text-[11.5px] tabular-nums"
                   >
-                    {cap.index}
+                    {item.index}
                   </span>
                   <h3 className="display-heading mt-2.5 text-[18px] leading-[1.25] font-semibold tracking-[-0.018em] text-ink">
-                    {cap.title}
+                    {item.title}
                   </h3>
                   <p className="mt-2 text-[14.5px] leading-[1.62] text-ink-secondary">
-                    {cap.detail}
+                    {item.detail}
                   </p>
                 </div>
               ))}
             </div>
-
-            {project.benchmarkNote && (
-              <div className="mt-10 grid grid-cols-1 gap-6 rounded-[6px] border border-line bg-surface p-6 sm:p-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
-                <div>
-                  <span
-                    style={{ color: project.accentHex }}
-                    className="font-mono text-[11.5px] tracking-[0.08em]"
-                  >
-                    Published benchmark · {project.benchmarkNote.suite}
-                  </span>
-                  <p className="mt-2.5 max-w-[540px] text-[15.5px] leading-[1.66] text-ink-secondary">
-                    {project.benchmarkNote.statement}
-                  </p>
-                </div>
-
-                <dl className="grid grid-cols-3 divide-x divide-line border-t border-line pt-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6">
-                  <div className="pr-4">
-                    <dt className="font-mono text-[11px] text-ink-muted">Full catch</dt>
-                    <dd
-                      style={{ color: project.accentHex }}
-                      className="mt-1 font-mono text-[26px] font-medium tabular-nums"
-                    >
-                      {project.benchmarkNote.caughtFull}/{project.benchmarkNote.total}
-                    </dd>
-                  </div>
-                  <div className="px-4">
-                    <dt className="font-mono text-[11px] text-ink-muted">Partial catch</dt>
-                    <dd className="mt-1 font-mono text-[26px] font-medium tabular-nums text-ink">
-                      {project.benchmarkNote.caughtPartial}/{project.benchmarkNote.total}
-                    </dd>
-                  </div>
-                  <div className="pl-4">
-                    <dt className="font-mono text-[11px] text-ink-muted">Published gaps</dt>
-                    <dd className="mt-1 font-mono text-[26px] font-medium tabular-nums text-ink-muted">
-                      {project.benchmarkNote.total -
-                        project.benchmarkNote.caughtFull -
-                        project.benchmarkNote.caughtPartial}
-                      /{project.benchmarkNote.total}
-                    </dd>
-                  </div>
-                </dl>
-              </div>
-            )}
           </div>
         </section>
       )}

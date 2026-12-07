@@ -1,3 +1,5 @@
+import { useMemo, useState } from 'react';
+import { motion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import { PROJECTS, STUDIO_META } from '../../content/portfolio';
 import type { ProjectEntry } from '../../lib/atlas';
@@ -9,10 +11,36 @@ interface SystemsDirectoryPageProps {
   readonly onNavigate: (route: SiteRoute) => void;
 }
 
+type DisciplineFilter = 'all' | 'security' | 'reasoning';
+
+const FILTER_TABS: readonly {
+  readonly id: DisciplineFilter;
+  readonly label: string;
+  readonly count: string;
+}[] = [
+  { id: 'all', label: 'All instruments', count: '04' },
+  { id: 'security', label: 'Security & infrastructure', count: '02' },
+  { id: 'reasoning', label: 'Intelligence & reasoning', count: '02' },
+];
+
 export function SystemsDirectoryPage({
   onSelectProject,
   onNavigate,
 }: SystemsDirectoryPageProps) {
+  const [filter, setFilter] = useState<DisciplineFilter>('all');
+
+  const visibleProjects = useMemo(() => {
+    if (filter === 'all') return PROJECTS;
+    if (filter === 'security') {
+      return PROJECTS.filter(
+        (p) => p.id === 'pensuite' || p.id === 'securenetes',
+      );
+    }
+    return PROJECTS.filter(
+      (p) => p.id === 'pencore' || p.id === 'hmos-model',
+    );
+  }, [filter]);
+
   const handleNav = (
     event: React.MouseEvent<HTMLAnchorElement>,
     target: SiteRoute,
@@ -25,25 +53,68 @@ export function SystemsDirectoryPage({
   return (
     <div className="bg-canvas">
       {/* Page Title Masthead */}
-      <section className="border-b border-line bg-surface py-12 sm:py-16">
-        <div className="mx-auto flex w-full max-w-[1320px] flex-col justify-between gap-6 px-5 sm:px-8 lg:flex-row lg:items-end xl:px-12">
-          <div>
-            <div className="mb-3 flex items-center gap-3 font-mono text-[12px] tracking-[0.1em] text-bronze">
-              <span aria-hidden="true" className="inline-block h-px w-6 bg-bronze" />
-              <span>{STUDIO_META.systemsKicker}</span>
+      <section className="paper-grain border-b border-line bg-surface pt-12 sm:pt-16">
+        <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-8 xl:px-12">
+          <div className="flex flex-col justify-between gap-6 pb-10 lg:flex-row lg:items-end">
+            <div>
+              <div className="mb-3 flex items-center gap-3 font-mono text-[12px] tracking-[0.1em] text-bronze">
+                <span aria-hidden="true" className="inline-block h-px w-6 bg-bronze" />
+                <span>{STUDIO_META.systemsKicker}</span>
+              </div>
+              <h1 className="display-heading text-balance text-[clamp(40px,4.5vw,66px)] leading-[1.04] font-medium tracking-[-0.032em] text-ink">
+                {STUDIO_META.systemsHeading}
+              </h1>
             </div>
-            <h1 className="display-heading text-balance text-[clamp(40px,4.5vw,66px)] leading-[1.04] font-medium tracking-[-0.032em] text-ink">
-              {STUDIO_META.systemsHeading}
-            </h1>
+            <p className="max-w-[440px] text-[15.5px] leading-[1.64] text-ink-secondary">
+              {STUDIO_META.systemsNote}
+            </p>
           </div>
-          <p className="max-w-[440px] text-[15.5px] leading-[1.64] text-ink-secondary">
-            {STUDIO_META.systemsNote}
-          </p>
+
+          {/* Quiet Underline Discipline Filter Rail */}
+          <div
+            role="tablist"
+            aria-label="Filter systems by discipline"
+            className="no-scrollbar flex flex-nowrap items-center gap-6 overflow-x-auto border-t border-line pt-1 sm:gap-8"
+          >
+            {FILTER_TABS.map((tab) => {
+              const isSelected = filter === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => setFilter(tab.id)}
+                  className={`relative inline-flex min-h-[48px] shrink-0 cursor-pointer items-center gap-2 text-[13.5px] whitespace-nowrap transition-colors duration-200 ${
+                    isSelected
+                      ? 'font-medium text-ink'
+                      : 'text-ink-muted hover:text-ink'
+                  }`}
+                >
+                  <span>{tab.label}</span>
+                  <span className="font-mono text-[11px] tabular-nums text-ink-muted">
+                    {tab.count}
+                  </span>
+                  {isSelected && (
+                    <motion.span
+                      layoutId="systems-filter-rule"
+                      transition={{ type: 'spring', stiffness: 360, damping: 32 }}
+                      className="absolute right-0 bottom-0 left-0 h-[2px] bg-ink"
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </section>
 
       {/* Architectural Poster Grid */}
-      <ProjectIndex onSelectProject={onSelectProject} showHeader={false} />
+      <ProjectIndex
+        onSelectProject={onSelectProject}
+        showHeader={false}
+        projects={visibleProjects}
+      />
 
       {/* Architectural Comparison Matrix */}
       <section
@@ -64,8 +135,8 @@ export function SystemsDirectoryPage({
                 Disciplines at a glance
               </h2>
             </div>
-            <span className="font-mono text-[12px] text-ink-muted">
-              04 independent instruments by Ideolect
+            <span className="font-mono text-[12px] tabular-nums text-ink-muted">
+              0{visibleProjects.length} of 04 independent instruments by Ideolect
             </span>
           </div>
 
@@ -91,7 +162,7 @@ export function SystemsDirectoryPage({
                 </tr>
               </thead>
               <tbody className="divide-y divide-line text-[14.5px]">
-                {PROJECTS.map((project) => (
+                {visibleProjects.map((project) => (
                   <tr
                     key={project.id}
                     className="transition-colors duration-200 hover:bg-canvas/80"

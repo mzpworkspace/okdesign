@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef } from 'react';
 import {
   motion,
+  useMotionTemplate,
   useMotionValue,
   useSpring,
   useTransform,
@@ -31,7 +32,7 @@ export function HeroAtlas({
   const activeProject = PROJECTS[activeIndex] ?? PROJECTS[0];
   const stageRef = useRef<HTMLDivElement>(null);
 
-  // Layered 3D spring parallax: subtle plate tilt + deeper blueprint motif shift
+  // Layered 3D spring parallax + pointer-tracked mineral optical aura
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
   const smoothX = useSpring(pointerX, { stiffness: 130, damping: 22 });
@@ -40,6 +41,9 @@ export function HeroAtlas({
   const plateRotateX = useTransform(smoothY, [-0.5, 0.5], [2.8, -2.8]);
   const motifX = useTransform(smoothX, [-0.5, 0.5], [-16, 16]);
   const motifY = useTransform(smoothY, [-0.5, 0.5], [-12, 12]);
+  const glowX = useTransform(smoothX, [-0.5, 0.5], ['15%', '85%']);
+  const glowY = useTransform(smoothY, [-0.5, 0.5], ['15%', '85%']);
+  const spotlightBg = useMotionTemplate`radial-gradient(380px circle at ${glowX} ${glowY}, ${activeProject.accentHex}14, transparent 72%)`;
 
   const handlePointerMove = useCallback(
     (event: React.PointerEvent<HTMLDivElement>) => {
@@ -86,7 +90,7 @@ export function HeroAtlas({
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative border-b border-line bg-canvas"
+      className="paper-grain relative border-b border-line bg-canvas"
     >
       <div className="mx-auto grid w-full max-w-[1320px] grid-cols-1 items-stretch px-5 sm:px-8 xl:min-h-[min(calc(100dvh-54px),760px)] xl:grid-cols-[1.03fr_1fr] xl:px-12">
         {/* Left Architectural Copy Column */}
@@ -109,29 +113,25 @@ export function HeroAtlas({
 
           <h1
             id="hero-title"
-            className="display-heading mt-6 mb-6 text-balance text-[clamp(48px,5.2vw,84px)] leading-[0.99] font-medium tracking-[-0.036em] text-ink"
+            className="display-heading mt-6 mb-6 text-balance text-[clamp(48px,5.2vw,84px)] leading-[1.01] font-medium tracking-[-0.036em] text-ink"
           >
-            <span className="block overflow-hidden pb-[0.18em] -mb-[0.18em]">
-              <motion.span
-                initial={{ y: '108%', opacity: 0 }}
-                animate={{ y: '0%', opacity: 1 }}
-                transition={{ duration: 0.78, delay: 0.08, ease: ARCHITECTURAL_EASE }}
-                className="block"
-              >
-                {STUDIO_META.heroLineOne}
-              </motion.span>
-            </span>
-            <span className="block overflow-hidden pt-[0.04em] pb-[0.16em] -mb-[0.12em]">
-              <motion.em
-                initial={{ y: '108%', opacity: 0 }}
-                animate={{ y: '0%', opacity: 1 }}
-                transition={{ duration: 0.84, delay: 0.18, ease: ARCHITECTURAL_EASE }}
-                style={{ color: activeProject.accentHex }}
-                className="block font-serif text-[1.06em] font-normal italic tracking-[-0.02em] transition-colors duration-500"
-              >
-                {STUDIO_META.heroLineTwo}
-              </motion.em>
-            </span>
+            <motion.span
+              initial={{ y: 14, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.62, delay: 0.05, ease: ARCHITECTURAL_EASE }}
+              className="block"
+            >
+              {STUDIO_META.heroLineOne}
+            </motion.span>
+            <motion.em
+              initial={{ y: 16, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.68, delay: 0.12, ease: ARCHITECTURAL_EASE }}
+              style={{ color: activeProject.accentHex }}
+              className="mt-0.5 block font-serif text-[1.06em] font-normal italic tracking-[-0.02em] transition-colors duration-500"
+            >
+              {STUDIO_META.heroLineTwo}
+            </motion.em>
           </h1>
 
           <motion.p
@@ -330,6 +330,13 @@ export function HeroAtlas({
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-surface/94 via-surface/65 to-transparent"
+              />
+
+              {/* Pointer-reactive mineral pigment optical sheen */}
+              <motion.div
+                aria-hidden="true"
+                style={{ background: spotlightBg }}
+                className="pointer-events-none absolute inset-0 z-[2] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
               />
 
               {/* Corner Architectural L-Tick */}

@@ -33,10 +33,7 @@ test('all portfolio sections define complete editorial copy and zero confidentia
   assert.equal(ARCHITECTURE_MODES.length, 3);
 
   const securenetes = resolveProjectById(PROJECTS, 'securenetes');
-  assert.ok(securenetes?.capabilities && securenetes.capabilities.length === 6);
-  assert.equal(securenetes?.benchmarkNote?.caughtFull, 7);
-  assert.equal(securenetes?.benchmarkNote?.caughtPartial, 4);
-  assert.equal(securenetes?.benchmarkNote?.total, 13);
+  assert.ok(securenetes?.integrations && securenetes.integrations.length === 6);
 
   const allCopy: string[] = [
     STUDIO_META.brand,
@@ -70,10 +67,11 @@ test('all portfolio sections define complete editorial copy and zero confidentia
       project.lead,
       ...project.specs.flatMap((s) => [s.label, s.value]),
       ...project.sections.flatMap((s) => [s.heading, s.body]),
-      ...(project.capabilities?.flatMap((c) => [c.title, c.detail]) ?? []),
-      ...(project.benchmarkNote ? [project.benchmarkNote.suite, project.benchmarkNote.statement] : []),
+      ...(project.integrations?.flatMap((c) => [c.title, c.detail]) ?? []),
     );
   }
 
   assert.deepEqual(findConfidentialLeaks(allCopy), []);
+  const joinedCopy = allCopy.join(' ');
+  assert.doesNotMatch(joinedCopy, /\b41\b|\b133\b|7 of 13|9\/10|Kubernetes Goat/i);
 });

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { MotionConfig } from 'motion/react';
+import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { PROJECTS } from './content/portfolio';
 import { resolveProjectById, stepProjectIndex, type ProjectEntry } from './lib/atlas';
 import {
@@ -11,6 +11,7 @@ import {
 import { useSmoothScroll } from './hooks/useSmoothScroll';
 import { StudioSidebar } from './components/StudioSidebar';
 import { PageUtilityBar } from './components/PageUtilityBar';
+import { CommandNavigator } from './components/CommandNavigator';
 import { HeroAtlas } from './components/HeroAtlas';
 import { ProjectIndex } from './components/ProjectIndex';
 import { ArchitectureMonograph } from './components/ArchitectureMonograph';
@@ -20,6 +21,8 @@ import { SystemMonographPage } from './components/pages/SystemMonographPage';
 import { ArchitecturePage } from './components/pages/ArchitecturePage';
 import { PrinciplesPage } from './components/pages/PrinciplesPage';
 import { VisionPage } from './components/pages/VisionPage';
+
+const PAGE_EASE = [0.22, 1, 0.36, 1] as const;
 
 function readInitialRoute(): SiteRoute {
   if (typeof window === 'undefined') return { page: 'overview' };
@@ -31,9 +34,10 @@ export default function App() {
   // Default Atlas plate to Pencore (index 1)
   const [atlasIndex, setAtlasIndex] = useState<number>(1);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
+  const [commandOpen, setCommandOpen] = useState<boolean>(false);
 
   const routeKey = serializeRoute(route);
-  useSmoothScroll(mobileMenuOpen, routeKey);
+  useSmoothScroll(mobileMenuOpen || commandOpen, routeKey);
 
   // Sync browser back/forward and direct hash navigation
   useEffect(() => {
@@ -46,18 +50,49 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
+  // Global keyboard shortcut: Cmd/Ctrl + K or "/" opens Architectural Command Navigator
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      const isEditable =
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLTextAreaElement ||
+        target?.isContentEditable;
+
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setCommandOpen((prev) => !prev);
+      } else if (!isEditable && event.key === '/' && !commandOpen) {
+        event.preventDefault();
+        setCommandOpen(true);
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [commandOpen]);
+
   // Keep document title synchronized with active page
   useEffect(() => {
     document.title = getRouteMeta(route).title;
   }, [route]);
 
-  const navigate = useCallback((next: SiteRoute) => {
+  const navigate = useCallback((next: SiteRoute, sectionId?: string) => {
     const serialized = serializeRoute(next);
     if (typeof window !== 'undefined' && window.location.hash !== serialized) {
       window.location.hash = serialized;
     }
     setRoute(next);
     setMobileMenuOpen(false);
+
+    if (sectionId && typeof window !== 'undefined') {
+      window.setTimeout(() => {
+        const el = document.getElementById(sectionId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 260);
+    }
   }, []);
 
   const handleStepAtlas = useCallback((delta: number) => {
@@ -95,54 +130,71 @@ export default function App() {
           mobileOpen={mobileMenuOpen}
           onToggleMobile={setMobileMenuOpen}
           onNavigate={navigate}
+          onOpenSearch={() => setCommandOpen(true)}
         />
 
         <div className="flex min-w-0 flex-1 flex-col">
           <PageUtilityBar route={route} onNavigate={navigate} />
 
           <main id="main-content" className="flex-1">
-            {route.page === 'overview' && (
-              <>
-                <HeroAtlas
-                  activeIndex={atlasIndex}
-                  onSelectIndex={setAtlasIndex}
-                  onStep={handleStepAtlas}
-                  onInspectProject={handleSelectProject}
-                  onNavigate={navigate}
-                />
-                <ProjectIndex onSelectProject={handleSelectProject} />
-                <ArchitectureMonograph />
-                <StudioVision onNavigate={navigate} />
-              </>
-            )}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={routeKey}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.22, ease: PAGE_EASE }}
+              >
+                {route.page === 'overview' && (
+                  <>
+                    <HeroAtlas
+                      activeIndex={atlasIndex}
+                      onSelectIndex={setAtlasIndex}
+                      onStep={handleStepAtlas}
+                      onInspectProject={handleSelectProject}
+                      onNavigate={navigate}
+                    />
+                    <ProjectIndex onSelectProject={handleSelectProject} />
+                    <ArchitectureMonograph />
+                    <StudioVision onNavigate={navigate} />
+                  </>
+                )}
 
-            {route.page === 'systems' && (
-              <SystemsDirectoryPage
-                onSelectProject={handleSelectProject}
-                onNavigate={navigate}
-              />
-            )}
+                {route.page === 'systems' && (
+                  <SystemsDirectoryPage
+                    onSelectProject={handleSelectProject}
+                    onNavigate={navigate}
+                  />
+                )}
 
-            {route.page === 'system-detail' && activeMonograph && (
-              <SystemMonographPage
-                project={activeMonograph}
-                onNavigate={navigate}
-              />
-            )}
+                {route.page === 'system-detail' && activeMonograph && (
+                  <SystemMonographPage
+                    project={activeMonograph}
+                    onNavigate={navigate}
+                  />
+                )}
 
-            {route.page === 'architecture' && (
-              <ArchitecturePage onNavigate={navigate} />
-            )}
+                {route.page === 'architecture' && (
+                  <ArchitecturePage onNavigate={navigate} />
+                )}
 
-            {route.page === 'principles' && (
-              <PrinciplesPage onNavigate={navigate} />
-            )}
+                {route.page === 'principles' && (
+                  <PrinciplesPage onNavigate={navigate} />
+                )}
 
-            {route.page === 'vision' && <VisionPage onNavigate={navigate} />}
+                {route.page === 'vision' && <VisionPage onNavigate={navigate} />}
+              </motion.div>
+            </AnimatePresence>
           </main>
 
           <StudioFooter onNavigate={navigate} />
         </div>
+
+        <CommandNavigator
+          open={commandOpen}
+          onClose={() => setCommandOpen(false)}
+          onNavigate={navigate}
+        />
       </div>
     </MotionConfig>
   );

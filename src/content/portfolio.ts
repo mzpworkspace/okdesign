@@ -156,75 +156,67 @@ export const PROJECTS: readonly ProjectEntry[] = [
     plateEyebrow: '04 · Infrastructure Defense',
     plateHeadline: 'Map. Cut. Lock.',
     plateSubline: 'Maps infrastructure as an attack graph, selects the fewest choke-point fixes, verifies before shipping, and locks regressions.',
-    platePoints: ['Minimum-cut choke-point fixes', '41 Kubernetes · 10 CI/CD rules', 'Verified fix & regression lock'],
+    platePoints: ['Minimum-cut choke-point fixes', 'Pre-ship fix verification', 'Admission-gated regression lock'],
     summary:
       'Maps infrastructure as an attack graph to find real paths to secrets, cluster-admin, nodes, or databases — cutting every path with verified, regression-locked fixes.',
     principleLine: 'Attack-graph minimum cut · Every finding leads with its solution',
     lead: 'Securenetes maps a company’s infrastructure as an attack graph, traces the real paths an attacker would take from the internet to secrets, cluster-admin, the node, or the database, and selects the fewest fixes that cut every path.',
     specs: [
-      { label: 'Kubernetes rules', value: '41 rules · all 10 OWASP K8s Top 10 risks' },
-      { label: 'CI/CD & packages', value: '10 CI/CD rules (9/10 OWASP) · JS, PHP, Python via OSV' },
-      { label: 'Threat coverage', value: 'MITRE ATT&CK map of 133 public red-team tools' },
-      { label: 'Enforcement', value: 'PR fix Action · FastAPI control plane · K8s admission gate' },
+      { label: 'Cluster & runtime', value: 'Kubernetes · OWASP K8s Top 10 & DB guards' },
+      { label: 'Pipelines & packages', value: 'GitHub Actions · CI/CD · OSV (JS, PHP, Python)' },
+      { label: 'Threat framework', value: 'MITRE ATT&CK offensive-to-defensive map' },
+      { label: 'Control & enforcement', value: 'FastAPI control plane · Next.js UI · Admission gate' },
     ],
     sections: [
       {
         heading: 'Attack-graph minimum-cut fixes',
-        body: 'Instead of burying engineering teams under flat lists of isolated misconfigurations, Securenetes models the entire cluster and pipeline as a directed attack graph. It identifies the exact minimum-cut choke points that sever every reachable path from the public internet to secrets, cluster-admin privileges, host nodes, or databases — so every finding leads directly with its solution.',
+        body: 'Instead of burying engineering teams under flat lists of isolated misconfigurations, Securenetes models clusters and pipelines as a directed attack graph. It identifies the minimum-cut choke points that sever every reachable path from the public internet to secrets, cluster-admin privileges, host nodes, or databases — so every finding leads directly with its solution.',
       },
       {
         heading: 'Verified before shipping, locked against regression',
-        body: 'Auto-fixes are verified before they ever merge or deploy. Once a hole is closed, Securenetes engages a regression lock paired with a Kubernetes admission gate so the same exposure cannot quietly return in a future manifest or pull request.',
+        body: 'Auto-fixes are verified before they ever merge or deploy. Once a hole is closed, Securenetes engages a regression lock backed by a Kubernetes admission gate so the same exposure cannot quietly return in a future manifest or pull request.',
       },
       {
-        heading: 'Built and tested in CI across cluster, pipeline, and dependencies',
-        body: 'Working code tested in CI spans 41 Kubernetes rules covering all ten OWASP Kubernetes Top 10 risks (including database exposure), 10 CI/CD pipeline rules covering 9 of the 10 OWASP CI/CD Security Risks, dependency scanning for JavaScript, PHP, and Python against the OSV database, and MITRE ATT&CK mappings linking 133 public red-team tools to the exact defenses that stop them.',
+        heading: 'Cluster, pipeline, and dependency coverage',
+        body: 'Defense spans Kubernetes manifests aligned to the OWASP Kubernetes Top 10 (including database exposure), CI/CD build pipelines aligned to OWASP CI/CD Security Risks, dependency scanning across JavaScript, PHP, and Python via the OSV database, and MITRE ATT&CK mappings connecting real-world offensive tooling to the exact controls that stop them.',
       },
       {
-        heading: 'PR-native delivery with an honest benchmark',
-        body: 'A GitHub Action comments the verified fix directly on every pull request, backed by a FastAPI control plane and a Next.js dashboard. Benchmarks are published candidly: on the Kubernetes Goat lab, Securenetes currently catches 7 of 13 vulnerable scenarios fully and 4 partly, while explicitly publishing what it still misses.',
+        heading: 'PR-native delivery & control plane',
+        body: 'A GitHub Action comments verified fixes directly on every pull request so remediation happens inside normal engineering review. Behind it sits a programmable FastAPI control plane, a Next.js operational dashboard, and open lab benchmarking so coverage and limitations remain transparent as rules evolve.',
       },
     ],
-    capabilities: [
+    integrations: [
       {
         index: '01',
-        title: '41 Kubernetes security rules',
-        detail: 'Covers all 10 OWASP Kubernetes Top 10 risks, including direct database exposure paths.',
+        title: 'Kubernetes & Admission Gate',
+        detail: 'Protects clusters against OWASP Kubernetes Top 10 and database exposure paths, enforcing closed holes at admission.',
       },
       {
         index: '02',
-        title: '10 CI/CD pipeline rules',
-        detail: 'Covers 9 of the 10 OWASP CI/CD Security Risks directly across build and release definitions.',
+        title: 'GitHub Action PR Flow',
+        detail: 'Posts verified minimum-cut fixes directly on every pull request so issues are resolved before merge.',
       },
       {
         index: '03',
-        title: 'OSV dependency scanning',
-        detail: 'Scans JavaScript, PHP, and Python dependency graphs against the Open Source Vulnerabilities database.',
+        title: 'CI/CD Pipeline Defense',
+        detail: 'Guards build and release workflows across OWASP CI/CD Security Risks before artifacts reach production.',
       },
       {
         index: '04',
-        title: 'Choke-point graph, auto-fix & admission gate',
-        detail: 'Computes minimum-cut fixes, verifies before shipping, locks closed holes against regression, and enforces via a Kubernetes admission gate.',
+        title: 'OSV Dependency Scanning',
+        detail: 'Continuously inspects JavaScript, PHP, and Python dependency graphs against the Open Source Vulnerabilities database.',
       },
       {
         index: '05',
-        title: '133 red-team tools mapped to MITRE ATT&CK',
-        detail: 'Links 133 public offensive tools directly to the defensive controls and rules that stop them.',
+        title: 'MITRE ATT&CK Defense Map',
+        detail: 'Maps public red-team techniques and offensive tooling directly to the defensive controls that cut each path.',
       },
       {
         index: '06',
-        title: 'GitHub Action, FastAPI control plane & Next.js UI',
-        detail: 'Comments verified fixes directly on every pull request alongside a full control plane and operational interface.',
+        title: 'FastAPI Control Plane & Next.js UI',
+        detail: 'Provides an API-first FastAPI control plane and Next.js dashboard for attack-graph visibility and regression governance.',
       },
     ],
-    benchmarkNote: {
-      suite: 'Kubernetes Goat Lab Benchmark',
-      caughtFull: 7,
-      caughtPartial: 4,
-      total: 13,
-      statement:
-        'Measured honestly against the Kubernetes Goat vulnerable lab: catches 7 of 13 scenarios fully and 4 partly, with every remaining gap published openly.',
-    },
   },
 ];
 
@@ -282,7 +274,7 @@ export const ARCHITECTURE_MODES: readonly ArchitectureMode[] = [
     kicker: 'Minimum-cut defense',
     heading: 'Cut every reachable attack path with the fewest verified fixes.',
     body: 'Securenetes models infrastructure from internet entry to secrets, cluster-admin, nodes, and databases as one attack graph — computing minimum-cut choke points, verifying fixes before they ship, and locking closed holes with a Kubernetes admission gate.',
-    footnote: '41 K8s rules · 10 CI/CD rules · Verified auto-fix · Regression lock',
+    footnote: 'Attack-graph cut · GitHub PR Action · Admission gate · Regression lock',
   },
 ];
 
@@ -303,9 +295,9 @@ export const ARCHITECTURAL_INVARIANTS: readonly ArchitecturalInvariant[] = [
   },
   {
     index: '03',
-    title: 'First-principles sovereignty & honest benchmarks',
+    title: 'First-principles sovereignty & transparent verification',
     description:
-      'Every system is engineered from the wire, graph, and kernel upward — own weights, own reasoning, CI-tested controls, and candid benchmarks publishing both coverage and gaps.',
+      'Every system is engineered from the wire, graph, and kernel upward — own weights, own reasoning, native workflow integrations, and open verification without marketing inflation.',
     scope: 'Ideolect studio standard',
   },
 ];
