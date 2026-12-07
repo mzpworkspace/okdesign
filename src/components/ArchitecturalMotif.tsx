@@ -35,16 +35,16 @@ export function ArchitecturalMotif({
       >
         <defs>
           <linearGradient id={`planes-fade-${variant}`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor={accentHex} stopOpacity="0.16" />
-            <stop offset="55%" stopColor={accentHex} stopOpacity="0.045" />
-            <stop offset="100%" stopColor="#FFFEFB" stopOpacity="0" />
+            <stop offset="0%" stopColor={accentHex} stopOpacity="0.24" />
+            <stop offset="55%" stopColor={accentHex} stopOpacity="0.08" />
+            <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
           </linearGradient>
         </defs>
 
         <rect width="480" height="320" fill={`url(#planes-fade-${variant})`} />
 
         {/* Architectural baseline coordinate grid */}
-        <g stroke="#141311" strokeOpacity="0.055" strokeWidth="1">
+        <g stroke="#0F1110" strokeOpacity="0.065" strokeWidth="1">
           <line x1="0" y1="64" x2="480" y2="64" />
           <line x1="0" y1="128" x2="480" y2="128" />
           <line x1="0" y1="192" x2="480" y2="192" />
@@ -56,10 +56,10 @@ export function ArchitecturalMotif({
 
         {/* Four staggered protocol interception planes */}
         <g fill="none" stroke={accentHex}>
-          <path d="M 248 296 L 348 44 L 468 44" strokeOpacity="0.18" strokeWidth="1" />
-          <path d="M 272 296 L 372 44 L 476 44" strokeOpacity="0.24" strokeWidth="1" />
-          <path d="M 296 296 L 396 44 L 480 44" strokeOpacity="0.34" strokeWidth="1.2" />
-          <path d="M 320 296 L 420 44 L 480 44" strokeOpacity="0.2" strokeWidth="1" />
+          <path d="M 248 296 L 348 44 L 468 44" strokeOpacity="0.28" strokeWidth="1.1" />
+          <path d="M 272 296 L 372 44 L 476 44" strokeOpacity="0.36" strokeWidth="1.1" />
+          <path d="M 296 296 L 396 44 L 480 44" strokeOpacity="0.48" strokeWidth="1.35" />
+          <path d="M 320 296 L 420 44 L 480 44" strokeOpacity="0.3" strokeWidth="1.1" />
 
           {/* Traveling live optical trace along primary intercept plane */}
           <path
@@ -112,25 +112,25 @@ export function ArchitecturalMotif({
       >
         <defs>
           <radialGradient id={`exchange-glow-${variant}`} cx="75%" cy="48%" r="58%">
-            <stop offset="0%" stopColor={accentHex} stopOpacity="0.17" />
-            <stop offset="65%" stopColor={accentHex} stopOpacity="0.04" />
-            <stop offset="100%" stopColor="#FFFEFB" stopOpacity="0" />
+            <stop offset="0%" stopColor={accentHex} stopOpacity="0.25" />
+            <stop offset="65%" stopColor={accentHex} stopOpacity="0.075" />
+            <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
           </radialGradient>
         </defs>
 
         <rect width="480" height="320" fill={`url(#exchange-glow-${variant})`} />
 
         {/* Architectural drafting axes */}
-        <g stroke="#141311" strokeOpacity="0.055" strokeWidth="1">
+        <g stroke="#0F1110" strokeOpacity="0.065" strokeWidth="1">
           <line x1="0" y1="160" x2="480" y2="160" />
           <line x1="355" y1="0" x2="355" y2="320" />
         </g>
 
         {/* Three calibrated certainty strata (Observation / Reachable Sink / Impact) */}
         <g fill="none" stroke={accentHex}>
-          <circle cx="355" cy="160" r="126" strokeOpacity="0.16" strokeWidth="1" />
-          <circle cx="355" cy="160" r="88" strokeOpacity="0.24" strokeWidth="1" />
-          <circle cx="355" cy="160" r="50" strokeOpacity="0.38" strokeWidth="1.2" />
+          <circle cx="355" cy="160" r="126" strokeOpacity="0.25" strokeWidth="1.1" />
+          <circle cx="355" cy="160" r="88" strokeOpacity="0.36" strokeWidth="1.15" />
+          <circle cx="355" cy="160" r="50" strokeOpacity="0.52" strokeWidth="1.35" />
           <circle
             cx="355"
             cy="160"
@@ -207,16 +207,16 @@ export function ArchitecturalMotif({
       >
         <defs>
           <linearGradient id={`graph-fade-${variant}`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor={accentHex} stopOpacity="0.16" />
-            <stop offset="60%" stopColor={accentHex} stopOpacity="0.04" />
-            <stop offset="100%" stopColor="#FFFEFB" stopOpacity="0" />
+            <stop offset="0%" stopColor={accentHex} stopOpacity="0.24" />
+            <stop offset="60%" stopColor={accentHex} stopOpacity="0.075" />
+            <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
           </linearGradient>
         </defs>
 
         <rect width="480" height="320" fill={`url(#graph-fade-${variant})`} />
 
         {/* Architectural baseline coordinate grid */}
-        <g stroke="#141311" strokeOpacity="0.05" strokeWidth="1">
+        <g stroke="#0F1110" strokeOpacity="0.06" strokeWidth="1">
           <line x1="0" y1="80" x2="480" y2="80" />
           <line x1="0" y1="160" x2="480" y2="160" />
           <line x1="0" y1="240" x2="480" y2="240" />
@@ -227,10 +227,10 @@ export function ArchitecturalMotif({
 
         {/* Directed attack paths converging on choke points */}
         <g fill="none" stroke={accentHex}>
-          <path d="M 222 160 C 266 160, 276 92, 336 92 L 436 74" strokeOpacity="0.22" strokeWidth="1.1" />
-          <path d="M 222 160 C 266 160, 276 92, 336 92 L 436 132" strokeOpacity="0.26" strokeWidth="1.15" />
-          <path d="M 222 160 C 266 160, 276 228, 336 228 L 436 188" strokeOpacity="0.26" strokeWidth="1.15" />
-          <path d="M 222 160 C 266 160, 276 228, 336 228 L 436 246" strokeOpacity="0.22" strokeWidth="1.1" />
+          <path d="M 222 160 C 266 160, 276 92, 336 92 L 436 74" strokeOpacity="0.34" strokeWidth="1.2" />
+          <path d="M 222 160 C 266 160, 276 92, 336 92 L 436 132" strokeOpacity="0.4" strokeWidth="1.25" />
+          <path d="M 222 160 C 266 160, 276 228, 336 228 L 436 188" strokeOpacity="0.4" strokeWidth="1.25" />
+          <path d="M 222 160 C 266 160, 276 228, 336 228 L 436 246" strokeOpacity="0.34" strokeWidth="1.2" />
 
           {/* Traveling optical trace up to choke-point cut */}
           <path
@@ -308,16 +308,16 @@ export function ArchitecturalMotif({
     >
       <defs>
         <radialGradient id={`lattice-glow-${variant}`} cx="78%" cy="50%" r="56%">
-          <stop offset="0%" stopColor={accentHex} stopOpacity="0.17" />
-          <stop offset="65%" stopColor={accentHex} stopOpacity="0.04" />
-          <stop offset="100%" stopColor="#FFFEFB" stopOpacity="0" />
+          <stop offset="0%" stopColor={accentHex} stopOpacity="0.25" />
+          <stop offset="65%" stopColor={accentHex} stopOpacity="0.075" />
+          <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
         </radialGradient>
       </defs>
 
       <rect width="480" height="320" fill={`url(#lattice-glow-${variant})`} />
 
       {/* Cross-layer radial coupling chords */}
-      <g stroke={accentHex} strokeOpacity="0.15" strokeWidth="1">
+      <g stroke={accentHex} strokeOpacity="0.22" strokeWidth="1">
         {spokes.map((angle) => {
           const rad = (angle * Math.PI) / 180;
           const x2 = 368 + Math.cos(rad) * 144;
@@ -334,8 +334,8 @@ export function ArchitecturalMotif({
             cx="368"
             cy="160"
             r={r}
-            strokeOpacity={idx === 3 || idx === 6 ? 0.36 : 0.17}
-            strokeWidth={idx === 3 ? 1.2 : 1}
+            strokeOpacity={idx === 3 || idx === 6 ? 0.48 : 0.25}
+            strokeWidth={idx === 3 ? 1.35 : 1.05}
           />
         ))}
 

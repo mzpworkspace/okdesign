@@ -334,16 +334,10 @@ export function SystemMonographPage({
                   >
                     0{idx + 1}
                   </span>
-                  <h2 className="display-heading mt-2.5 text-[clamp(24px,2.2vw,30px)] leading-[1.18] font-medium tracking-[-0.024em] text-ink">
+                  <h2 className="display-heading mt-2.5 text-[clamp(22px,2vw,28px)] leading-[1.2] font-semibold tracking-[-0.026em] text-ink">
                     {section.heading}
                   </h2>
-                  <p
-                    className={`mt-3.5 text-[16px] leading-[1.76] text-ink-secondary ${
-                      idx === 0
-                        ? 'first-letter:float-left first-letter:mt-1 first-letter:mr-3 first-letter:font-serif first-letter:text-[52px] first-letter:leading-[0.82] first-letter:font-medium first-letter:text-ink'
-                        : ''
-                    }`}
-                  >
+                  <p className="mt-3.5 text-[16px] leading-[1.76] text-ink-secondary">
                     {section.body}
                   </p>
                 </motion.div>

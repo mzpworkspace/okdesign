@@ -128,7 +128,7 @@ export function HeroAtlas({
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.68, delay: 0.12, ease: ARCHITECTURAL_EASE }}
               style={{ color: activeProject.accentHex }}
-              className="mt-0.5 block font-serif text-[1.06em] font-normal italic tracking-[-0.02em] transition-colors duration-500"
+              className="mt-0.5 block font-serif text-[1.08em] font-normal italic tracking-[-0.015em] transition-colors duration-500"
             >
               {STUDIO_META.heroLineTwo}
             </motion.em>
@@ -232,11 +232,11 @@ export function HeroAtlas({
           onPointerLeave={handlePointerLeave}
           className="relative isolate flex min-h-[430px] flex-col justify-between overflow-hidden py-7 sm:min-h-[500px] xl:min-h-[560px] xl:py-9 xl:pl-12"
         >
-          {/* Ambient Mineral Gallery Chamber Wash synced to active system */}
+          {/* Ambient Principal Architect Chamber Glow synced to active system */}
           <div
             aria-hidden="true"
             style={{
-              background: `radial-gradient(85% 70% at 72% 48%, ${activeProject.accentTint}, transparent 72%)`,
+              background: `radial-gradient(92% 76% at 72% 48%, ${activeProject.accentTint}, transparent 76%)`,
             }}
             className="pointer-events-none absolute -inset-x-6 inset-y-0 -z-10 transition-[background] duration-500"
           />
@@ -315,7 +315,7 @@ export function HeroAtlas({
               transition={{ duration: 0.25, ease: ARCHITECTURAL_EASE }}
               className="folio-plate-shadow group relative flex min-h-[345px] w-full cursor-pointer flex-col justify-between overflow-hidden rounded-[7px] border border-line-strong/75 bg-surface p-6 text-left ring-1 ring-inset ring-ink/[0.03] transition-[border-color,box-shadow] duration-300 hover:border-line-strong sm:min-h-[385px] sm:p-9 lg:min-h-[415px] lg:p-10"
             >
-              {/* Animated Top Mineral Accent Rule */}
+              {/* Animated Top Principal Accent Rule */}
               <motion.span
                 key={`top-rule-${activeProject.id}`}
                 aria-hidden="true"
@@ -323,7 +323,7 @@ export function HeroAtlas({
                 animate={{ scaleX: 1 }}
                 transition={{ duration: 0.65, ease: ARCHITECTURAL_EASE }}
                 style={{ backgroundColor: activeProject.accentHex }}
-                className="pointer-events-none absolute top-0 right-0 left-0 z-20 h-[2.5px] origin-left opacity-90"
+                className="pointer-events-none absolute top-0 right-0 left-0 z-20 h-[3px] origin-left opacity-100"
               />
 
               {/* Purpose-built parallax architectural backdrop */}
@@ -342,10 +342,10 @@ export function HeroAtlas({
                 />
               </motion.div>
 
-              {/* Soft directional porcelain scrim keeping foreground typography luminous & crisp */}
+              {/* Balanced optical white scrim keeping foreground text crisp while letting vector artwork pop */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-surface/96 via-surface/72 to-transparent"
+                className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-surface/92 via-surface/62 to-transparent"
               />
 
               {/* Pointer-reactive mineral pigment optical sheen */}

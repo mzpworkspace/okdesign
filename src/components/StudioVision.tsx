@@ -59,7 +59,7 @@ export function StudioVision({ onNavigate }: StudioVisionProps) {
               className="display-heading max-w-[520px] text-balance text-[clamp(34px,3.4vw,54px)] leading-[1.07] font-medium tracking-[-0.028em] text-ink"
             >
               Own weights,{' '}
-              <em className="font-serif font-normal italic text-bronze">
+              <em className="font-serif text-[1.06em] font-normal italic text-bronze">
                 proven in the work.
               </em>
             </h2>
@@ -116,7 +116,7 @@ export function StudioFooter({ onNavigate }: StudioFooterProps) {
           href={serializeRoute({ page: 'overview' })}
           onClick={(e) => handleNav(e, { page: 'overview' })}
           aria-label="Ideolect overview"
-          className="inline-flex min-h-[44px] shrink-0 items-center gap-2.5 text-[19px] font-semibold tracking-[-0.03em] text-ink transition-opacity duration-200 hover:opacity-80"
+          className="display-heading inline-flex min-h-[44px] shrink-0 items-center gap-2.5 text-[21px] font-semibold tracking-[-0.02em] text-ink transition-opacity duration-200 hover:opacity-80"
         >
           <BrandMark className="h-[22px] w-[20px] text-bronze" />
           <span>{STUDIO_META.brand}</span>

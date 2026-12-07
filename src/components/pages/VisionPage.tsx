@@ -37,7 +37,7 @@ export function VisionPage({ onNavigate }: VisionPageProps) {
               </div>
               <h1 className="display-heading max-w-[520px] text-balance text-[clamp(38px,4.2vw,62px)] leading-[1.05] font-medium tracking-[-0.032em] text-ink">
                 Own weights,{' '}
-                <em className="font-serif font-normal italic text-bronze">
+                <em className="font-serif text-[1.06em] font-normal italic text-bronze">
                   proven in the work.
                 </em>
               </h1>
@@ -52,22 +52,13 @@ export function VisionPage({ onNavigate }: VisionPageProps) {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.08, ease: ARCHITECTURAL_EASE }}
-            className="max-w-[64ch] space-y-6 text-[17px] leading-[1.78] text-ink-secondary"
+            className="max-w-[64ch] space-y-6 text-[16.5px] leading-[1.76] text-ink-secondary"
           >
             {STUDIO_META.visionParagraphs.map((paragraph, idx) => (
-              <p
-                key={idx}
-                className={
-                  idx === 0
-                    ? 'first-letter:float-left first-letter:mt-1 first-letter:mr-3 first-letter:font-serif first-letter:text-[54px] first-letter:leading-[0.82] first-letter:font-medium first-letter:text-ink'
-                    : undefined
-                }
-              >
-                {paragraph}
-              </p>
+              <p key={idx}>{paragraph}</p>
             ))}
 
-            <blockquote className="border-y border-line-strong/70 py-6 font-serif text-[27px] leading-[1.35] italic text-ink">
+            <blockquote className="border-l-2 border-bronze pl-6 py-1 font-serif text-[29px] leading-[1.32] italic text-ink">
               Evidence remains legible, computation stays jointly learned across layers, and execution sits close to the silicon it runs on.
             </blockquote>
           </motion.div>

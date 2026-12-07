@@ -71,7 +71,7 @@ function SidebarDirectory({
             href={serializeRoute({ page: 'overview' })}
             onClick={(e) => handleLinkClick(e, { page: 'overview' })}
             aria-label="Ideolect overview"
-            className="inline-flex min-h-[44px] items-center gap-2.5 text-[21px] font-semibold tracking-[-0.03em] text-ink transition-opacity duration-200 hover:opacity-80"
+            className="display-heading inline-flex min-h-[44px] items-center gap-2.5 text-[23px] font-semibold tracking-[-0.02em] text-ink transition-opacity duration-200 hover:opacity-80"
           >
             <BrandMark className="h-[24px] w-[22px] shrink-0 text-bronze" />
             <span>{STUDIO_META.brand}</span>
@@ -285,7 +285,7 @@ export function StudioSidebar({
             handleMobileNavigate({ page: 'overview' });
           }}
           aria-label="Ideolect home"
-          className="inline-flex min-h-[44px] items-center gap-2.5 text-[20px] font-semibold tracking-[-0.03em] text-ink"
+          className="display-heading inline-flex min-h-[44px] items-center gap-2.5 text-[22px] font-semibold tracking-[-0.02em] text-ink"
         >
           <BrandMark className="h-[23px] w-[21px] text-bronze" />
           <span>{STUDIO_META.brand}</span>
