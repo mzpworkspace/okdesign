@@ -8,6 +8,7 @@ import {
 import { ArrowDownRight, Box, ChevronLeft, ChevronRight, LayoutGrid } from 'lucide-react';
 import { PROJECTS, STUDIO_META } from '../content/portfolio';
 import type { ProjectEntry } from '../lib/atlas';
+import { serializeRoute, type SiteRoute } from '../lib/routes';
 import { ArchitecturalMotif } from './ArchitecturalMotif';
 
 interface HeroAtlasProps {
@@ -15,6 +16,7 @@ interface HeroAtlasProps {
   readonly onSelectIndex: (index: number) => void;
   readonly onStep: (delta: number) => void;
   readonly onInspectProject: (project: ProjectEntry) => void;
+  readonly onNavigate: (route: SiteRoute) => void;
 }
 
 const ARCHITECTURAL_EASE = [0.22, 1, 0.36, 1] as const;
@@ -24,6 +26,7 @@ export function HeroAtlas({
   onSelectIndex,
   onStep,
   onInspectProject,
+  onNavigate,
 }: HeroAtlasProps) {
   const activeProject = PROJECTS[activeIndex] ?? PROJECTS[0];
   const stageRef = useRef<HTMLDivElement>(null);
@@ -55,6 +58,15 @@ export function HeroAtlas({
     pointerY.set(0);
   }, [pointerX, pointerY]);
 
+  const handleRouteClick = useCallback(
+    (event: React.MouseEvent<HTMLAnchorElement>, target: SiteRoute) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      onNavigate(target);
+    },
+    [onNavigate],
+  );
+
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       const activeEl = document.activeElement;
@@ -76,9 +88,9 @@ export function HeroAtlas({
       aria-labelledby="hero-title"
       className="relative border-b border-line bg-canvas"
     >
-      <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 items-stretch px-5 sm:px-8 lg:min-h-[min(calc(100dvh-72px),790px)] lg:grid-cols-[1.06fr_1fr] lg:px-14">
+      <div className="mx-auto grid w-full max-w-[1320px] grid-cols-1 items-stretch px-5 sm:px-8 xl:min-h-[min(calc(100dvh-54px),760px)] xl:grid-cols-[1.03fr_1fr] xl:px-12">
         {/* Left Architectural Copy Column */}
-        <div className="relative flex flex-col justify-center py-12 sm:py-16 lg:border-r lg:border-line lg:py-20 lg:pr-12 xl:pr-16">
+        <div className="relative flex flex-col justify-center py-12 sm:py-16 xl:border-r xl:border-line xl:py-16 xl:pr-12">
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -97,7 +109,7 @@ export function HeroAtlas({
 
           <h1
             id="hero-title"
-            className="display-heading mt-6 mb-6 text-balance text-[clamp(52px,6.3vw,96px)] leading-[0.99] font-medium tracking-[-0.036em] text-ink"
+            className="display-heading mt-6 mb-6 text-balance text-[clamp(48px,5.2vw,84px)] leading-[0.99] font-medium tracking-[-0.036em] text-ink"
           >
             <span className="block overflow-hidden pb-[0.18em] -mb-[0.18em]">
               <motion.span
@@ -126,7 +138,7 @@ export function HeroAtlas({
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.68, delay: 0.26, ease: ARCHITECTURAL_EASE }}
-            className="max-w-[515px] text-[clamp(16px,1.2vw,19px)] leading-[1.6] text-ink-secondary"
+            className="max-w-[500px] text-[clamp(16px,1.15vw,18.5px)] leading-[1.6] text-ink-secondary"
           >
             {STUDIO_META.heroDescription}
           </motion.p>
@@ -138,7 +150,8 @@ export function HeroAtlas({
             className="mt-8 flex flex-wrap items-center gap-3.5"
           >
             <motion.a
-              href="#systems"
+              href={serializeRoute({ page: 'systems' })}
+              onClick={(e) => handleRouteClick(e, { page: 'systems' })}
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.98 }}
               transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
@@ -149,7 +162,8 @@ export function HeroAtlas({
             </motion.a>
 
             <motion.a
-              href="#vision"
+              href={serializeRoute({ page: 'vision' })}
+              onClick={(e) => handleRouteClick(e, { page: 'vision' })}
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.98 }}
               transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
@@ -172,7 +186,7 @@ export function HeroAtlas({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.7, delay: 0.5, ease: ARCHITECTURAL_EASE }}
-              className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[12px]"
+              className="flex flex-wrap items-center gap-x-2 gap-y-0 font-mono text-[12px]"
             >
               {PROJECTS.map((project, idx) => {
                 const isSelected = idx === activeIndex;
@@ -189,7 +203,7 @@ export function HeroAtlas({
                           : 'text-ink-muted hover:text-ink'
                       }`}
                     >
-                      {project.id === 'hmos-model' ? 'Independent HMOS Model' : project.name}
+                      {project.name}
                     </button>
                     {idx < PROJECTS.length - 1 && (
                       <span aria-hidden="true" className="text-line-strong">
@@ -208,10 +222,10 @@ export function HeroAtlas({
           ref={stageRef}
           onPointerMove={handlePointerMove}
           onPointerLeave={handlePointerLeave}
-          className="relative isolate flex min-h-[430px] flex-col justify-between overflow-hidden py-7 sm:min-h-[500px] lg:min-h-[590px] lg:py-9 lg:pl-12 xl:pl-14"
+          className="relative isolate flex min-h-[430px] flex-col justify-between overflow-hidden py-7 sm:min-h-[500px] xl:min-h-[560px] xl:py-9 xl:pl-12"
         >
           {/* Top Plate Metadata Bar */}
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2">
             <div className="inline-flex items-center gap-2 font-mono text-[12px] tracking-[0.09em] text-ink-muted">
               <Box
                 className="h-3.5 w-3.5 transition-colors duration-500"
@@ -221,11 +235,11 @@ export function HeroAtlas({
               <span>System atlas</span>
             </div>
 
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-3">
               <div
                 role="tablist"
                 aria-label="Select featured system"
-                className="flex items-center gap-1"
+                className="flex items-center gap-0.5"
               >
                 {PROJECTS.map((project, idx) => {
                   const isActive = idx === activeIndex;
@@ -275,7 +289,7 @@ export function HeroAtlas({
             <motion.button
               type="button"
               onClick={() => onInspectProject(activeProject)}
-              aria-label={`Open architectural brief for ${activeProject.name}`}
+              aria-label={`Read monograph for ${activeProject.name}`}
               style={{
                 rotateX: plateRotateX,
                 rotateY: plateRotateY,
@@ -416,7 +430,7 @@ export function HeroAtlas({
                 onClick={() => onInspectProject(activeProject)}
                 className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 px-2.5 text-[13px] font-medium text-ink-secondary transition-colors duration-200 hover:text-ink"
               >
-                <span>Inspect brief</span>
+                <span>Read monograph</span>
                 <ArrowDownRight className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
 

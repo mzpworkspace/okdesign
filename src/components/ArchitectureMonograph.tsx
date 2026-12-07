@@ -5,7 +5,7 @@ import type { ArchitectureMode } from '../lib/atlas';
 
 const ARCHITECTURAL_EASE = [0.22, 1, 0.36, 1] as const;
 
-function SevenLayerDiagram() {
+export function SevenLayerDiagram() {
   const radii = [28, 46, 64, 82, 100, 118, 136];
   const nodeAngles = [0, 51, 103, 154, 206, 257, 309];
 
@@ -130,7 +130,7 @@ function SevenLayerDiagram() {
   );
 }
 
-function SecurityExchangeDiagram() {
+export function SecurityExchangeDiagram() {
   return (
     <svg
       viewBox="0 0 360 320"
@@ -295,10 +295,195 @@ function SecurityExchangeDiagram() {
   );
 }
 
-export function ArchitectureMonograph() {
+export function AttackGraphCutDiagram() {
+  const targets = [
+    { y: 66, label: 'Secrets' },
+    { y: 128, label: 'Cluster-Admin' },
+    { y: 192, label: 'Host Node' },
+    { y: 254, label: 'Database' },
+  ];
+
+  return (
+    <svg
+      viewBox="0 0 380 320"
+      role="img"
+      aria-label="Architectural diagram of Securenetes mapping attack paths from the internet through minimum-cut choke points locked against regression"
+      className="h-full w-full max-w-[400px]"
+    >
+      {/* Subtle architectural baseline */}
+      <line x1="20" y1="160" x2="360" y2="160" stroke="#DCDFDA" strokeWidth="1" />
+
+      {/* Attack paths from Internet entry to two choke points */}
+      <path
+        d="M 82 160 C 118 160, 126 104, 166 104"
+        fill="none"
+        stroke="#1E4E79"
+        strokeOpacity="0.34"
+        strokeWidth="1.25"
+      />
+      <path
+        d="M 82 160 C 118 160, 126 216, 166 216"
+        fill="none"
+        stroke="#1E4E79"
+        strokeOpacity="0.34"
+        strokeWidth="1.25"
+      />
+      <motion.path
+        d="M 82 160 C 118 160, 126 104, 166 104"
+        fill="none"
+        stroke="#1E4E79"
+        strokeWidth="1.8"
+        strokeDasharray="16 110"
+        animate={{ strokeDashoffset: [126, 0] }}
+        transition={{ duration: 2.8, repeat: Infinity, ease: 'linear' }}
+      />
+      <motion.path
+        d="M 82 160 C 118 160, 126 216, 166 216"
+        fill="none"
+        stroke="#1E4E79"
+        strokeWidth="1.8"
+        strokeDasharray="16 110"
+        animate={{ strokeDashoffset: [126, 0] }}
+        transition={{ duration: 2.8, delay: 0.7, repeat: Infinity, ease: 'linear' }}
+      />
+
+      {/* Severed paths after minimum-cut regression lock */}
+      <g stroke="#BFC4BC" strokeWidth="1.1" strokeDasharray="3 4" fill="none">
+        <path d="M 188 104 C 216 104, 224 66, 258 66" />
+        <path d="M 188 104 C 216 104, 224 128, 258 128" />
+        <path d="M 188 216 C 216 216, 224 192, 258 192" />
+        <path d="M 188 216 C 216 216, 224 254, 258 254" />
+      </g>
+
+      {/* Vertical Minimum-Cut Regression Lock Plane */}
+      <line
+        x1="186"
+        y1="38"
+        x2="186"
+        y2="282"
+        stroke="#1E4E79"
+        strokeWidth="1.5"
+        strokeDasharray="5 4"
+      />
+      <text
+        x="186"
+        y="28"
+        textAnchor="middle"
+        fill="#1E4E79"
+        fontSize="9.5"
+        fontFamily="JetBrains Mono, monospace"
+        letterSpacing="0.06em"
+      >
+        Minimum-cut choke lock
+      </text>
+
+      {/* Internet Entry Node */}
+      <rect
+        x="16"
+        y="136"
+        width="66"
+        height="48"
+        rx="4"
+        fill="#FFFFFF"
+        stroke="#111312"
+        strokeWidth="1.2"
+      />
+      <text
+        x="49"
+        y="164"
+        textAnchor="middle"
+        fill="#111312"
+        fontSize="9.5"
+        fontFamily="JetBrains Mono, monospace"
+      >
+        Internet
+      </text>
+
+      {/* Two Verified Choke-Point Cut Nodes */}
+      <g>
+        <rect
+          x="166"
+          y="92"
+          width="24"
+          height="24"
+          rx="3"
+          fill="#FFFFFF"
+          stroke="#1E4E79"
+          strokeWidth="1.5"
+        />
+        <line x1="173" y1="99" x2="183" y2="109" stroke="#1E4E79" strokeWidth="1.4" />
+        <line x1="183" y1="99" x2="173" y2="109" stroke="#1E4E79" strokeWidth="1.4" />
+
+        <rect
+          x="166"
+          y="204"
+          width="24"
+          height="24"
+          rx="3"
+          fill="#FFFFFF"
+          stroke="#1E4E79"
+          strokeWidth="1.5"
+        />
+        <line x1="173" y1="211" x2="183" y2="221" stroke="#1E4E79" strokeWidth="1.4" />
+        <line x1="183" y1="211" x2="173" y2="221" stroke="#1E4E79" strokeWidth="1.4" />
+      </g>
+
+      {/* Protected Target Nodes */}
+      {targets.map((target) => (
+        <g key={target.label}>
+          <rect
+            x="258"
+            y={target.y - 16}
+            width="104"
+            height="32"
+            rx="4"
+            fill="#FFFFFF"
+            stroke="#1E4E79"
+            strokeOpacity="0.65"
+            strokeWidth="1.15"
+          />
+          <text
+            x="310"
+            y={target.y + 4}
+            textAnchor="middle"
+            fill="#111312"
+            fontSize="9.5"
+            fontFamily="JetBrains Mono, monospace"
+          >
+            {target.label}
+          </text>
+        </g>
+      ))}
+
+      <text
+        x="190"
+        y="314"
+        textAnchor="middle"
+        fill="#5C615E"
+        fontSize="10"
+        fontFamily="JetBrains Mono, monospace"
+        letterSpacing="0.06em"
+      >
+        Verified fix · Admission gate · Regression lock
+      </text>
+    </svg>
+  );
+}
+
+interface ArchitectureMonographProps {
+  readonly showPillars?: boolean;
+  readonly headingLevel?: 'h1' | 'h2';
+}
+
+export function ArchitectureMonograph({
+  showPillars = true,
+  headingLevel = 'h2',
+}: ArchitectureMonographProps) {
   const [activeModeId, setActiveModeId] = useState<ArchitectureMode['id']>('seven-layer');
   const activeMode =
     ARCHITECTURE_MODES.find((mode) => mode.id === activeModeId) ?? ARCHITECTURE_MODES[0];
+
+  const HeadingTag = headingLevel;
 
   return (
     <section
@@ -307,8 +492,8 @@ export function ArchitectureMonograph() {
       className="border-b border-line bg-surface"
     >
       {/* Upper Spread: Bidirectional Architecture */}
-      <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 items-stretch px-5 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:px-14">
-        <div className="flex flex-col justify-between py-14 sm:py-18 lg:border-r lg:border-line lg:py-20 lg:pr-14">
+      <div className="mx-auto grid w-full max-w-[1320px] grid-cols-1 items-stretch px-5 sm:px-8 xl:grid-cols-[1.12fr_0.88fr] xl:px-12">
+        <div className="flex flex-col justify-between py-14 sm:py-18 xl:border-r xl:border-line xl:py-20 xl:pr-12">
           <div>
             <div className="mb-4 flex items-center gap-3 font-mono text-[12px] tracking-[0.1em] text-violet">
               <span aria-hidden="true" className="inline-block h-px w-6 bg-violet" />
@@ -322,8 +507,12 @@ export function ArchitectureMonograph() {
               onKeyDown={(event) => {
                 if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
                   event.preventDefault();
-                  const next = activeMode.id === 'seven-layer' ? 'exchange' : 'seven-layer';
-                  setActiveModeId(next);
+                  const idx = ARCHITECTURE_MODES.findIndex((m) => m.id === activeMode.id);
+                  const delta = event.key === 'ArrowRight' ? 1 : -1;
+                  const nextIdx =
+                    (idx + delta + ARCHITECTURE_MODES.length) % ARCHITECTURE_MODES.length;
+                  const next = ARCHITECTURE_MODES[nextIdx];
+                  if (next) setActiveModeId(next.id);
                 }
               }}
               className="no-scrollbar mb-8 flex flex-nowrap items-center gap-5 overflow-x-auto border-b border-line sm:gap-7"
@@ -369,12 +558,12 @@ export function ArchitectureMonograph() {
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.36, ease: ARCHITECTURAL_EASE }}
                 >
-                  <h2
+                  <HeadingTag
                     id="architecture-heading"
                     className="display-heading max-w-[620px] text-balance text-[clamp(30px,3.2vw,46px)] leading-[1.12] font-medium tracking-[-0.028em] text-ink"
                   >
                     {activeMode.heading}
-                  </h2>
+                  </HeadingTag>
                   <p className="mt-5 max-w-[590px] text-[16px] leading-[1.68] text-ink-secondary">
                     {activeMode.body}
                   </p>
@@ -389,10 +578,10 @@ export function ArchitectureMonograph() {
         </div>
 
         {/* Right Kinetic Architectural Plate */}
-        <div className="blueprint-grid relative flex min-h-[320px] items-center justify-center border-t border-line py-10 lg:border-t-0 lg:py-14 lg:pl-12">
+        <div className="blueprint-grid relative flex min-h-[320px] items-center justify-center border-t border-line py-10 xl:border-t-0 xl:py-14 xl:pl-10">
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute top-5 left-5 font-mono text-[11px] tracking-[0.09em] text-ink-muted lg:left-12"
+            className="pointer-events-none absolute top-5 left-5 font-mono text-[11px] tracking-[0.09em] text-ink-muted xl:left-10"
           >
             {activeMode.kicker}
           </span>
@@ -414,8 +603,10 @@ export function ArchitectureMonograph() {
             >
               {activeMode.id === 'seven-layer' ? (
                 <SevenLayerDiagram />
-              ) : (
+              ) : activeMode.id === 'exchange' ? (
                 <SecurityExchangeDiagram />
+              ) : (
+                <AttackGraphCutDiagram />
               )}
             </motion.div>
           </AnimatePresence>
@@ -423,57 +614,59 @@ export function ArchitectureMonograph() {
       </div>
 
       {/* Lower Spread: Independent HMOS Model — Four Foundational Pillars */}
-      <div id="principles" className="border-t border-line bg-canvas">
-        <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-14">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line py-4 font-mono text-[12px]">
-            <div className="flex items-center gap-3 text-violet">
-              <span aria-hidden="true" className="inline-block h-px w-5 bg-violet" />
-              <span>Independent HMOS Model</span>
+      {showPillars && (
+        <div id="principles" className="border-t border-line bg-canvas">
+          <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-8 xl:px-12">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line py-4 font-mono text-[12px]">
+              <div className="flex items-center gap-3 text-violet">
+                <span aria-hidden="true" className="inline-block h-px w-5 bg-violet" />
+                <span>Independent HMOS Model</span>
+              </div>
+              <span className="text-ink-muted">Four foundational principles</span>
             </div>
-            <span className="text-ink-muted">Four foundational principles</span>
-          </div>
 
-          <div className="grid grid-cols-1 divide-y divide-line md:grid-cols-2 md:divide-y-0 lg:grid-cols-4 lg:divide-x">
-            {MODEL_PILLARS.map((pillar, idx) => (
-              <motion.article
-                key={pillar.index}
-                initial={{ opacity: 0, y: 22 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{
-                  duration: 0.62,
-                  delay: idx * 0.09,
-                  ease: ARCHITECTURAL_EASE,
-                }}
-                className={`group relative flex flex-col justify-between py-9 transition-colors duration-300 hover:bg-surface/75 md:px-6 lg:py-11 ${
-                  idx === 0 ? 'md:pl-0 lg:pl-0 lg:pr-6' : ''
-                } ${idx === MODEL_PILLARS.length - 1 ? 'lg:pr-0' : ''} ${
-                  idx >= 2 ? 'md:border-t md:border-line lg:border-t-0' : ''
-                } ${idx % 2 === 1 ? 'md:border-l md:border-line lg:border-l' : ''}`}
-              >
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute top-[-1px] right-0 left-0 h-[1.5px] origin-left scale-x-0 bg-violet transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
-                />
-                <div>
-                  <span className="font-mono text-[12px] tabular-nums text-ink-muted transition-colors duration-300 group-hover:text-violet">
-                    {pillar.index}
-                  </span>
-                  <h3 className="display-heading mt-4 text-[20px] leading-[1.22] font-semibold tracking-[-0.02em] text-ink">
-                    {pillar.title}
-                  </h3>
-                  <p className="mt-2.5 text-[14px] leading-[1.5] font-medium text-ink-secondary">
-                    {pillar.subtitle}
+            <div className="grid grid-cols-1 divide-y divide-line md:grid-cols-2 md:divide-y-0 xl:grid-cols-4 xl:divide-x">
+              {MODEL_PILLARS.map((pillar, idx) => (
+                <motion.article
+                  key={pillar.index}
+                  initial={{ opacity: 0, y: 22 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{
+                    duration: 0.62,
+                    delay: idx * 0.09,
+                    ease: ARCHITECTURAL_EASE,
+                  }}
+                  className={`group relative flex flex-col justify-between py-9 transition-colors duration-300 hover:bg-surface/75 md:px-6 xl:py-11 ${
+                    idx === 0 ? 'md:pl-0 xl:pl-0 xl:pr-6' : ''
+                  } ${idx === MODEL_PILLARS.length - 1 ? 'xl:pr-0' : ''} ${
+                    idx >= 2 ? 'md:border-t md:border-line xl:border-t-0' : ''
+                  } ${idx % 2 === 1 ? 'md:border-l md:border-line xl:border-l' : ''}`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-[-1px] right-0 left-0 h-[1.5px] origin-left scale-x-0 bg-violet transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
+                  />
+                  <div>
+                    <span className="font-mono text-[12px] tabular-nums text-ink-muted transition-colors duration-300 group-hover:text-violet">
+                      {pillar.index}
+                    </span>
+                    <h3 className="display-heading mt-4 text-[20px] leading-[1.22] font-semibold tracking-[-0.02em] text-ink">
+                      {pillar.title}
+                    </h3>
+                    <p className="mt-2.5 text-[14px] leading-[1.5] font-medium text-ink-secondary">
+                      {pillar.subtitle}
+                    </p>
+                  </div>
+                  <p className="mt-5 text-[14px] leading-[1.6] text-ink-muted">
+                    {pillar.detail}
                   </p>
-                </div>
-                <p className="mt-5 text-[14px] leading-[1.6] text-ink-muted">
-                  {pillar.detail}
-                </p>
-              </motion.article>
-            ))}
+                </motion.article>
+              ))}
+            </div>
           </div>
         </div>
-      </div>
+      )}
     </section>
   );
 }

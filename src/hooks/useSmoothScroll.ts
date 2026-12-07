@@ -6,7 +6,7 @@ import Lenis from 'lenis';
  * prefers-reduced-motion, and cleanly pauses/resumes scrolling when modals open
  * without tearing down or resetting scroll position.
  */
-export function useSmoothScroll(locked: boolean): void {
+export function useSmoothScroll(locked: boolean, routeKey?: string): void {
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
@@ -34,11 +34,16 @@ export function useSmoothScroll(locked: boolean): void {
       const link = target?.closest('a[href^="#"]') as HTMLAnchorElement | null;
       if (!link) return;
       const hash = link.getAttribute('href');
-      if (!hash || hash === '#') return;
+      if (!hash || hash === '#' || hash.startsWith('#/')) return;
+      if (hash === '#top') {
+        event.preventDefault();
+        lenis.scrollTo(0, { immediate: false });
+        return;
+      }
       const destination = document.querySelector(hash);
       if (destination instanceof HTMLElement) {
         event.preventDefault();
-        lenis.scrollTo(destination, { offset: hash === '#top' ? 0 : -72 });
+        lenis.scrollTo(destination, { offset: -64 });
       }
     };
 
@@ -61,4 +66,14 @@ export function useSmoothScroll(locked: boolean): void {
       lenis.start();
     }
   }, [locked]);
+
+  useEffect(() => {
+    if (routeKey === undefined || typeof window === 'undefined') return;
+    const lenis = lenisRef.current;
+    if (lenis) {
+      lenis.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  }, [routeKey]);
 }

@@ -16,6 +16,7 @@
   --color-jade: #1F6B57;
   --color-bronze: #A85524;
   --color-violet: #5B4382;
+  --color-cobalt: #1E4E79;
 
   /* Typography (2+1 Anti-Default Rule) */
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -38,6 +39,7 @@
   --jade: var(--color-jade);
   --bronze: var(--color-bronze);
   --violet: var(--color-violet);
+  --cobalt: var(--color-cobalt);
 }
 
 @layer base {

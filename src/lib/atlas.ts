@@ -1,10 +1,21 @@
-export type ProjectId = 'pensuite' | 'pencore' | 'hmos-model';
+export type ProjectId = 'pensuite' | 'pencore' | 'hmos-model' | 'securenetes';
 
-export type MotifId = 'planes' | 'exchange' | 'lattice';
+export type MotifId = 'planes' | 'exchange' | 'lattice' | 'graph';
 
 export interface BriefSection {
   readonly heading: string;
   readonly body: string;
+}
+
+export interface ProjectSpecItem {
+  readonly label: string;
+  readonly value: string;
+}
+
+export interface ProjectCapabilityItem {
+  readonly index: string;
+  readonly title: string;
+  readonly detail: string;
 }
 
 export interface ProjectEntry {
@@ -23,7 +34,16 @@ export interface ProjectEntry {
   readonly summary: string;
   readonly principleLine: string;
   readonly lead: string;
+  readonly specs: readonly ProjectSpecItem[];
   readonly sections: readonly BriefSection[];
+  readonly capabilities?: readonly ProjectCapabilityItem[];
+  readonly benchmarkNote?: {
+    readonly suite: string;
+    readonly caughtFull: number;
+    readonly caughtPartial: number;
+    readonly total: number;
+    readonly statement: string;
+  };
 }
 
 export interface ModelPillar {
@@ -34,12 +54,19 @@ export interface ModelPillar {
 }
 
 export interface ArchitectureMode {
-  readonly id: 'exchange' | 'seven-layer';
+  readonly id: 'exchange' | 'seven-layer' | 'attack-graph';
   readonly label: string;
   readonly kicker: string;
   readonly heading: string;
   readonly body: string;
   readonly footnote: string;
+}
+
+export interface ArchitecturalInvariant {
+  readonly index: string;
+  readonly title: string;
+  readonly description: string;
+  readonly scope: string;
 }
 
 /**

@@ -197,6 +197,104 @@ export function ArchitecturalMotif({
     );
   }
 
+  if (motifId === 'graph') {
+    return (
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 480 320"
+        preserveAspectRatio="xMidYMid slice"
+        className={`pointer-events-none absolute inset-0 h-full w-full ${opacityClass}`}
+      >
+        <defs>
+          <linearGradient id={`graph-fade-${variant}`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor={accentHex} stopOpacity="0.12" />
+            <stop offset="60%" stopColor={accentHex} stopOpacity="0.03" />
+            <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+
+        <rect width="480" height="320" fill={`url(#graph-fade-${variant})`} />
+
+        {/* Architectural baseline coordinate grid */}
+        <g stroke="#111312" strokeOpacity="0.05" strokeWidth="1">
+          <line x1="0" y1="80" x2="480" y2="80" />
+          <line x1="0" y1="160" x2="480" y2="160" />
+          <line x1="0" y1="240" x2="480" y2="240" />
+          <line x1="256" y1="0" x2="256" y2="320" />
+          <line x1="354" y1="0" x2="354" y2="320" />
+          <line x1="436" y1="0" x2="436" y2="320" />
+        </g>
+
+        {/* Directed attack paths converging on choke points */}
+        <g fill="none" stroke={accentHex}>
+          <path d="M 222 160 C 266 160, 276 92, 336 92 L 436 74" strokeOpacity="0.22" strokeWidth="1.1" />
+          <path d="M 222 160 C 266 160, 276 92, 336 92 L 436 132" strokeOpacity="0.26" strokeWidth="1.15" />
+          <path d="M 222 160 C 266 160, 276 228, 336 228 L 436 188" strokeOpacity="0.26" strokeWidth="1.15" />
+          <path d="M 222 160 C 266 160, 276 228, 336 228 L 436 246" strokeOpacity="0.22" strokeWidth="1.1" />
+
+          {/* Traveling optical trace up to choke-point cut */}
+          <path
+            d="M 222 160 C 266 160, 276 92, 336 92"
+            strokeOpacity="0.86"
+            strokeWidth="1.8"
+            strokeDasharray="24 216"
+            className="arch-flow-forward"
+          />
+          <path
+            d="M 222 160 C 266 160, 276 228, 336 228"
+            strokeOpacity="0.72"
+            strokeWidth="1.6"
+            strokeDasharray="24 216"
+            className="arch-flow-forward"
+          />
+        </g>
+
+        {/* Calibrated minimum-cut regression lock plane */}
+        <line
+          x1="354"
+          y1="38"
+          x2="354"
+          y2="282"
+          stroke={accentHex}
+          strokeOpacity="0.58"
+          strokeWidth="1.4"
+          strokeDasharray="5 4"
+        />
+        <g className="arch-breathe" style={{ transformOrigin: '354px 160px' }}>
+          <rect
+            x="348"
+            y="84"
+            width="12"
+            height="16"
+            rx="2"
+            fill="#FFFFFF"
+            stroke={accentHex}
+            strokeWidth="1.4"
+          />
+          <rect
+            x="348"
+            y="220"
+            width="12"
+            height="16"
+            rx="2"
+            fill="#FFFFFF"
+            stroke={accentHex}
+            strokeWidth="1.4"
+          />
+        </g>
+
+        {/* Entry, choke, and protected target nodes */}
+        <circle cx="222" cy="160" r="4.5" fill={accentHex} fillOpacity="0.85" />
+        <circle cx="336" cy="92" r="4" fill="#FFFFFF" stroke={accentHex} strokeWidth="1.6" />
+        <circle cx="336" cy="228" r="4" fill="#FFFFFF" stroke={accentHex} strokeWidth="1.6" />
+        <circle cx="436" cy="74" r="3" fill="#FFFFFF" stroke={accentHex} strokeOpacity="0.65" strokeWidth="1.2" />
+        <circle cx="436" cy="132" r="3" fill="#FFFFFF" stroke={accentHex} strokeOpacity="0.65" strokeWidth="1.2" />
+        <circle cx="436" cy="188" r="3" fill="#FFFFFF" stroke={accentHex} strokeOpacity="0.65" strokeWidth="1.2" />
+        <circle cx="436" cy="246" r="3" fill="#FFFFFF" stroke={accentHex} strokeOpacity="0.65" strokeWidth="1.2" />
+      </svg>
+    );
+  }
+
   // lattice — HMOS Model Unified Seven-Layer Brain geometric architecture
   const radii = [24, 42, 60, 78, 96, 114, 132];
   const spokes = [0, 45, 90, 135, 180, 225, 270, 315];

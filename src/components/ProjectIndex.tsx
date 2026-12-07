@@ -6,46 +6,53 @@ import { ArchitecturalMotif } from './ArchitecturalMotif';
 
 interface ProjectIndexProps {
   readonly onSelectProject: (project: ProjectEntry) => void;
+  readonly showHeader?: boolean;
 }
 
 const ARCHITECTURAL_EASE = [0.22, 1, 0.36, 1] as const;
 
-export function ProjectIndex({ onSelectProject }: ProjectIndexProps) {
+export function ProjectIndex({
+  onSelectProject,
+  showHeader = true,
+}: ProjectIndexProps) {
   return (
     <section
       id="systems"
-      aria-labelledby="systems-heading"
-      className="border-b border-line bg-canvas py-16 sm:py-20 lg:py-24"
+      aria-labelledby={showHeader ? 'systems-heading' : undefined}
+      aria-label={showHeader ? undefined : 'Selected systems'}
+      className="border-b border-line bg-canvas py-14 sm:py-18 lg:py-20"
     >
-      <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-14">
+      <div className="mx-auto w-full max-w-[1320px] px-5 sm:px-8 xl:px-12">
         {/* Section Editorial Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.65, ease: ARCHITECTURAL_EASE }}
-          className="mb-10 flex flex-col items-start justify-between gap-5 md:mb-12 md:flex-row md:items-end"
-        >
-          <div>
-            <div className="mb-3 flex items-center gap-3 font-mono text-[12px] tracking-[0.1em] text-bronze">
-              <span aria-hidden="true" className="inline-block h-px w-6 bg-bronze" />
-              <span>{STUDIO_META.systemsKicker}</span>
+        {showHeader && (
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.65, ease: ARCHITECTURAL_EASE }}
+            className="mb-10 flex flex-col items-start justify-between gap-5 md:mb-12 md:flex-row md:items-end"
+          >
+            <div>
+              <div className="mb-3 flex items-center gap-3 font-mono text-[12px] tracking-[0.1em] text-bronze">
+                <span aria-hidden="true" className="inline-block h-px w-6 bg-bronze" />
+                <span>{STUDIO_META.systemsKicker}</span>
+              </div>
+              <h2
+                id="systems-heading"
+                className="display-heading text-balance text-[clamp(34px,3.4vw,52px)] leading-[1.08] font-medium tracking-[-0.028em] text-ink"
+              >
+                {STUDIO_META.systemsHeading}
+              </h2>
             </div>
-            <h2
-              id="systems-heading"
-              className="display-heading text-balance text-[clamp(34px,3.6vw,54px)] leading-[1.08] font-medium tracking-[-0.028em] text-ink"
-            >
-              {STUDIO_META.systemsHeading}
-            </h2>
-          </div>
 
-          <p className="max-w-[390px] text-[15px] leading-[1.6] text-ink-muted">
-            {STUDIO_META.systemsNote}
-          </p>
-        </motion.div>
+            <p className="max-w-[390px] text-[15px] leading-[1.6] text-ink-muted">
+              {STUDIO_META.systemsNote}
+            </p>
+          </motion.div>
+        )}
 
-        {/* Three-Column Typographic Architectural Poster Grid */}
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-3 lg:gap-6">
+        {/* Balanced 2x2 Architectural Poster Grid for 4 Systems */}
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-6">
           {PROJECTS.map((project, index) => (
             <motion.button
               key={project.id}
@@ -53,10 +60,10 @@ export function ProjectIndex({ onSelectProject }: ProjectIndexProps) {
               onClick={() => onSelectProject(project)}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
+              viewport={{ once: true, amount: 0.15 }}
               transition={{
                 duration: 0.62,
-                delay: index * 0.09,
+                delay: (index % 2) * 0.08,
                 ease: ARCHITECTURAL_EASE,
               }}
               whileHover={{ y: -5 }}
@@ -129,7 +136,7 @@ export function ProjectIndex({ onSelectProject }: ProjectIndexProps) {
                     {project.principleLine}
                   </span>
                   <span className="inline-flex shrink-0 items-center gap-1 text-[13px] font-medium text-ink transition-transform duration-200 group-hover:translate-x-0.5">
-                    <span>Brief</span>
+                    <span>Monograph</span>
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </span>
                 </div>
